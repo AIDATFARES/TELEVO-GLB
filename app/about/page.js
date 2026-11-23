@@ -6,8 +6,8 @@ import { ShieldCheck, HeartHandshake, Zap, Globe, Tv, MessageCircle, ArrowRight 
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — About Us | High-Stability IPTV Streaming Mission',
-  description: 'Learn about VixeoTV: Our engineering commitment to high-stability IPTV streaming, honest pricing, universal multi-device compatibility, and 24/7 human care.',
+  title: 'About Televo IPTV — Next-Generation Global Streaming Provider',
+  description: 'Learn about Televo IPTV mission: Delivering high-performance, buffer-free 4K television entertainment worldwide with 99.9% uptime and premier support.',
   alternates: {
     canonical: `${siteConfig.domain}/about`,
   },
@@ -43,7 +43,7 @@ export default function AboutPage() {
         badge="Our Mission &amp; Streaming Standards"
         title="Engineering a Superior IPTV Experience for"
         titleAccent="Modern Homes"
-        description="At VixeoTV, we believe cord-cutting through modern IPTV should be simple, reliable, and accessible. Discover our network engineering philosophy, stream stability architecture, and dedicated customer care."
+        description="At Televo IPTV, we believe cord-cutting through modern IPTV should be simple, reliable, and accessible. Discover our network engineering philosophy, stream stability architecture, and dedicated customer care."
         breadcrumbs={breadcrumbs}
       />
 
@@ -53,14 +53,14 @@ export default function AboutPage() {
           {/* Section 1: Who We Are */}
           <div className="rounded-3xl bg-brand-bg-secondary p-8 sm:p-12 border border-white/10 shadow-xl">
             <h2 className="text-2xl sm:text-3xl font-black font-heading text-white mb-4">
-              What is VixeoTV IPTV?
+              What is Televo IPTV?
             </h2>
             <div className="space-y-4 text-sm sm:text-base text-brand-text-secondary leading-relaxed">
               <p>
-                VixeoTV is an independent premium IPTV provider dedicated to delivering seamless <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live television broadcasts</Link>, major international sporting tournaments, and an expansive 4K on-demand entertainment library directly over the internet.
+                Televo IPTV is an independent premium IPTV provider dedicated to delivering seamless <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live television broadcasts</Link>, major international sporting tournaments, and an expansive 4K on-demand entertainment library directly over the internet.
               </p>
               <p>
-                Traditional cable television and satellite subscriptions are burdened with inflated monthly bills, rigid contracts, and proprietary set-top box rental fees. VixeoTV IPTV removes those barriers by delivering ultra-fast, high-bitrate streaming feeds straight to the <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">devices you already own</Link>—from Amazon Firestick and Apple TV to Samsung/LG Smart TVs, Android boxes, and mobile screens. Explore our transparent <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plans</Link> to start watching today.
+                Traditional cable television and satellite subscriptions are burdened with inflated monthly bills, rigid contracts, and proprietary set-top box rental fees. Televo IPTV removes those barriers by delivering ultra-fast, high-bitrate streaming feeds straight to the <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">devices you already own</Link>—from Amazon Firestick and Apple TV to Samsung/LG Smart TVs, Android boxes, and mobile screens. Explore our transparent <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plans</Link> to start watching today.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="rounded-2xl bg-brand-bg-secondary p-6 border border-white/5">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-4">
                   <Zap className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold font-heading text-white mb-2">
@@ -85,7 +85,7 @@ export default function AboutPage() {
               </div>
 
               <div className="rounded-2xl bg-brand-bg-secondary p-6 border border-white/5">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-secondary/10 text-brand-secondary-light flex items-center justify-center mb-4">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold font-heading text-white mb-2">
@@ -138,7 +138,7 @@ export default function AboutPage() {
       </section>
 
       <CTASection
-        title="Experience the VixeoTV IPTV Difference"
+        title="Experience the Televo IPTV Difference"
         subtitle={
           <>
             Join thousands of satisfied viewers enjoying buffer-free <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live television</Link>. Choose your <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription plan</Link> and start streaming in minutes.

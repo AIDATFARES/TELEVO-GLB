@@ -14,7 +14,7 @@ export default function Hero() {
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/hero-couple-couch.jpg"
-              alt="Streamers enjoying VixeoTV on their living room TV"
+              alt="Streamers enjoying Televo IPTV on their living room TV"
               fill
               priority
               fetchPriority="high"
@@ -42,7 +42,7 @@ export default function Hero() {
 
               {/* Main Heading */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[56px] font-black font-heading text-white tracking-tight leading-[1.12] mb-5">
-                VixeoTV – <br className="hidden sm:inline" />
+                Televo IPTV – <br className="hidden sm:inline" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-primary-light to-brand-primary">
                   The Premier IPTV Provider
                 </span>{' '}
@@ -52,13 +52,13 @@ export default function Hero() {
 
               {/* Sub-headline */}
               <p className="text-sm sm:text-base text-brand-text-secondary font-medium mb-6">
-                VixeoTV delivers the complete <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live streaming channels</Link> and on-demand entertainment package across your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">favorite devices</Link>.
+                Televo IPTV delivers the complete <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live streaming channels</Link> and on-demand entertainment package across your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">favorite devices</Link>.
               </p>
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-3.5">
                 <a
-                  href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello VixeoTV, I would like to request a free trial.')}`}
+                  href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello Televo IPTV, I would like to request a free trial.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-black bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 shadow-[0_0_25px_rgba(37,211,102,0.45)] hover:shadow-[0_0_35px_rgba(37,211,102,0.7)] transition-all duration-300 hover:scale-[1.03] active:scale-95 animate-pulse-glow-btn"
@@ -138,7 +138,7 @@ export default function Hero() {
                         Action Series
                       </span>
                       <p className="text-sm sm:text-base font-black text-white font-heading mt-1 drop-shadow">
-                        VIXEO CINEMA 4K
+                        TELEVO CINEMA 4K
                       </p>
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export default function Hero() {
                         />
                       </div>
                       <span className="text-[7px] text-center text-brand-primary font-bold mt-0.5">
-                        Vixeo App
+                        Televo App
                       </span>
                     </div>
                   </div>
@@ -209,15 +209,15 @@ export default function Hero() {
 
                 {/* 3. Floating Vibrant Price Pill Badge */}
                 <div className="absolute top-1/2 -left-3 sm:-left-6 -translate-y-1/2 z-30 animate-in fade-in zoom-in-95 duration-500">
-                  <div className="rounded-2xl bg-gradient-to-br from-brand-primary via-brand-primary-light to-brand-primary text-brand-bg p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,212,255,0.5)] border border-white/30 transform -rotate-3 hover:rotate-0 transition-all duration-300 hover:scale-105">
+                  <div className="rounded-2xl bg-gradient-to-br from-brand-primary via-brand-primary-light to-brand-primary text-brand-bg p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,245,155,0.5)] border border-white/30 transform -rotate-3 hover:rotate-0 transition-all duration-300 hover:scale-105">
                     <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider block opacity-90">
                       Starting at
                     </span>
                     <div className="text-2xl sm:text-3xl lg:text-4xl font-black font-heading leading-tight tracking-tight text-brand-bg">
-                      $14.99
+                      $35.00
                     </div>
                     <span className="text-[10px] sm:text-xs font-semibold block mt-0.5 opacity-90">
-                      / month • 1 device
+                      / 3 months • $11.67/mo
                     </span>
                   </div>
                 </div>

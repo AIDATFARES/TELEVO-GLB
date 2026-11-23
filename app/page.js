@@ -15,8 +15,8 @@ import { siteConfig } from '@/data/siteConfig';
 import { faqs } from '@/data/faq';
 
 export const metadata = {
-  title: 'VixeoTV — Premium IPTV Service | 4K Ultra HD & 60FPS Live Streams',
-  description: 'VixeoTV delivers ultra-fast, buffer-free 4K IPTV streaming. Watch live sports, international TV channels, and 4K VOD on Firestick, Smart TVs, Android, and Apple.',
+  title: 'Televo IPTV — Best 4K IPTV Subscription | Buffer-Free Live TV & Sports',
+  description: 'Stream 25,000+ live channels & 60,000+ 4K VOD with Televo IPTV. Enjoy anti-freeze technology, 60FPS live sports, instant activation on Firestick, Smart TVs & iOS.',
   alternates: {
     canonical: siteConfig.domain,
   },
@@ -26,7 +26,7 @@ export default function HomePage() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'VixeoTV Premium Streaming Service',
+    name: 'Televo IPTV Premium Streaming Service',
     serviceType: 'IPTV Streaming',
     provider: {
       '@type': 'Organization',
@@ -37,12 +37,12 @@ export default function HomePage() {
     areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'VixeoTV Subscription Plans',
+      name: 'Televo IPTV Subscription Plans',
       itemListElement: [
         {
           '@type': 'Offer',
-          name: '1 Month Plan',
-          price: '14.99',
+          name: '3 Months Plan',
+          price: '35.00',
           priceCurrency: 'USD',
           url: `${siteConfig.domain}/pricing`,
         },
@@ -114,7 +114,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. How It Works (3 Simple Steps) */}
+      {/* 3. Pricing Section */}
+      <PricingSection />
+
+      {/* 4. How It Works (3 Simple Steps) */}
       <section className="py-20 md:py-24 bg-brand-bg relative overflow-hidden border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -122,10 +125,10 @@ export default function HomePage() {
               Effortless IPTV Setup
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white mb-4">
-              How VixeoTV IPTV Works in 3 Easy Steps
+              How Televo IPTV Works in 3 Easy Steps
             </h2>
             <p className="text-brand-text-secondary text-base">
-              Getting started with your VixeoTV <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription</Link> is fast and effortless. Go from choosing your plan to streaming high-definition <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live channels</Link> in under 5 minutes.
+              Getting started with your Televo IPTV <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription</Link> is fast and effortless. Go from choosing your plan to streaming high-definition <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live channels</Link> in under 5 minutes.
             </p>
           </div>
 
@@ -137,7 +140,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-xl font-bold font-heading text-white mb-3">Choose Your IPTV Plan</h3>
               <p className="text-sm text-brand-text-secondary leading-relaxed mb-4">
-                Select your ideal VixeoTV <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription duration</Link> and required simultaneous connections with transparent pricing and no hidden contracts.
+                Select your ideal Televo IPTV <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription duration</Link> and required simultaneous connections with transparent pricing and no hidden contracts.
               </p>
               <Link href="/pricing" className="text-xs font-bold text-brand-primary hover:underline flex items-center gap-1">
                 <span>View IPTV Plans</span>
@@ -178,9 +181,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Pricing Section */}
-      <PricingSection />
-
       {/* 5. Entertainment & Channel Lineup Section */}
       <ChannelsSection />
 
@@ -195,13 +195,13 @@ export default function HomePage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20 mb-3 font-heading">
-              VixeoTV Knowledge Base
+              Televo IPTV Knowledge Base
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white mb-4">
-              Frequently Asked Questions About VixeoTV IPTV
+              Frequently Asked Questions About Televo IPTV
             </h2>
             <p className="text-brand-text-secondary text-base">
-              Find answers to common questions regarding <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">VixeoTV IPTV subscriptions</Link>, compatible <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">streaming devices</Link>, connection speeds, and <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">setup steps</Link>.
+              Find answers to common questions regarding <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Televo IPTV subscriptions</Link>, compatible <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">streaming devices</Link>, connection speeds, and <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">setup steps</Link>.
             </p>
           </div>
 
@@ -212,7 +212,7 @@ export default function HomePage() {
               href="/faq"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-primary hover:underline"
             >
-              <span>Explore Complete VixeoTV IPTV FAQ Directory</span>
+              <span>Explore Complete Televo IPTV FAQ Directory</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -1,16 +1,17 @@
 export const siteConfig = {
-  name: 'VixeoTV',
-  tagline: 'Premium Ultra HD IPTV Streaming Experience',
-  domain: 'https://www.vixeotv.net',
+  name: 'Televo IPTV',
+  tagline: 'Premium 4K IPTV & High-Speed Streaming Experience',
+  domain: 'https://www.televoiptv.net',
   whatsappNumber: '+447882781998',
   whatsappUrl: 'https://wa.me/447882781998',
-  email: 'support@vixeotv.net',
-  description: 'VixeoTV delivers ultra-fast, buffer-free 4K IPTV streaming. Watch live sports, international TV networks, and 4K VOD movies on Firestick, Smart TVs, and mobile.',
+  email: 'support@televoiptv.net',
+  description: 'Televo IPTV delivers ultra-fast, buffer-free 4K IPTV streaming with 25,000+ live channels and 60,000+ VOD. Watch live sports, international TV networks on Firestick, Smart TVs, Android, and Apple devices with 99.9% uptime.',
   keywords: [
-    'VixeoTV',
-    'Vixeo TV',
+    'Televo IPTV',
+    'Televo',
+    'televoiptv.net',
     'IPTV subscription',
-    'premium IPTV provider',
+    'best IPTV provider 2026',
     '4K IPTV streaming',
     'live TV streaming',
     'Firestick IPTV setup',
@@ -40,7 +41,7 @@ export const siteConfig = {
       { label: 'Premium Features', href: '/features' },
       { label: 'Channel Lineup', href: '/channels' },
       { label: 'Compatible Devices', href: '/devices' },
-      { label: 'About VixeoTV', href: '/about' }
+      { label: 'About Televo IPTV', href: '/about' }
     ],
     setupGuides: [
       { label: 'Amazon Firestick', href: '/setup/firestick' },

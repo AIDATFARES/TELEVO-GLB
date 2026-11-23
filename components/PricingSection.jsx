@@ -25,10 +25,10 @@ export default function PricingSection({ hideHeader = false }) {
               Transparent IPTV Subscription Plans
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white mb-4">
-              Choose Your VixeoTV IPTV Plan: Instant 4K Streaming Access
+              Choose Your Televo IPTV Plan: Instant 4K Streaming Access
             </h2>
             <p className="text-brand-text-secondary text-base sm:text-lg">
-              All VixeoTV IPTV plans include high-definition <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">4K &amp; Full HD channels</Link>, comprehensive electronic program guides (EPG), proprietary <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Anti-Freeze v2.0 load balancing</Link>, and dedicated 24/7 WhatsApp <Link href="/support" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">customer care</Link>. Zero hidden fees, zero surprise rebills.
+              All Televo IPTV plans include high-definition <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">4K &amp; Full HD channels</Link>, comprehensive electronic program guides (EPG), proprietary <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Anti-Freeze v2.0 load balancing</Link>, and dedicated 24/7 WhatsApp <Link href="/support" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">customer care</Link>. Zero hidden fees, zero surprise rebills.
             </p>
           </div>
         )}
@@ -56,17 +56,18 @@ export default function PricingSection({ hideHeader = false }) {
           </div>
         </div>
 
-        {/* Pricing Cards Grid - 5 Columns Side-by-Side on Large Screens */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-4 xl:gap-3.5 2xl:gap-5 mb-16 items-stretch">
+        {/* Pricing Cards Grid - 3 Columns Centered on Large Screens */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-16 items-stretch">
           {pricingPlans.map((plan) => {
             const calculatedPrice = (plan.price * activeConnection.multiplier).toFixed(2);
-            const calculatedMonthly = (calculatedPrice / (plan.id === '1-month' ? 1 : plan.id === '3-months' ? 3 : plan.id === '6-months' ? 6 : plan.id === '1-year' ? 12 : 24)).toFixed(2);
+            const durationMonths = plan.id === '3-months' ? 3 : plan.id === '6-months' ? 6 : 12;
+            const calculatedMonthly = (calculatedPrice / durationMonths).toFixed(2);
 
             const isBestValue = plan.badge === 'Best Value';
             const isPopular = plan.popular;
 
             const whatsappUrl = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
-              `Hello VixeoTV support, I would like to order the ${plan.name} Plan (${selectedConnections} Device${selectedConnections > 1 ? 's' : ''}) for $${calculatedPrice}.`
+              `Hello Televo IPTV support, I would like to order the ${plan.name} Plan (${selectedConnections} Device${selectedConnections > 1 ? 's' : ''}) for $${calculatedPrice}.`
             )}`;
 
             return (
@@ -198,7 +199,7 @@ export default function PricingSection({ hideHeader = false }) {
           <div className="bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-white/10 max-w-lg w-full flex items-center justify-center transition-transform duration-300 hover:scale-[1.01]">
             <Image
               src="/images/safe-checkout.webp"
-              alt="Guaranteed Safe Checkout - VixeoTV Accepted Payment Methods"
+              alt="Guaranteed Safe Checkout - Televo IPTV Accepted Payment Methods"
               width={600}
               height={139}
               className="w-full h-auto max-w-[480px] object-contain"

@@ -4,7 +4,7 @@ export const channelCategories = [
     name: 'Live Sports & Pay-Per-View',
     slug: 'sports',
     icon: 'Trophy',
-    description: 'Premier international tournaments, live football, motorsports, basketball, combat events, and major worldwide championships in 60FPS HD & 4K on VixeoTV IPTV.',
+    description: 'Premier international tournaments, live football, motorsports, basketball, combat events, and major worldwide championships in 60FPS HD & 4K on Televo IPTV.',
     sampleChannels: [
       'Sky Sports Main Event UHD',
       'TNT Sports 1 / 2 / 3 / 4 4K',

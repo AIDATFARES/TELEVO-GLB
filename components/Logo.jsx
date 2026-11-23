@@ -27,13 +27,13 @@ export default function Logo({ compact = false, className = '', onClick }) {
       onClick={handleClick}
       scroll={true}
       className={`inline-flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg cursor-pointer ${className}`}
-      aria-label="VixeoTV - Return to homepage"
+      aria-label="Televo IPTV - Return to homepage"
     >
       {/* Icon Mark */}
       <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all duration-300">
         <Image
-          src="/images/vixeo-icon.png"
-          alt="VixeoTV Icon"
+          src="/logo-icon.svg"
+          alt="Televo IPTV Icon"
           width={40}
           height={40}
           className="w-full h-full object-contain rounded-xl"
@@ -46,14 +46,14 @@ export default function Logo({ compact = false, className = '', onClick }) {
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5 leading-none">
             <span className="text-xl sm:text-2xl font-black font-heading tracking-wider text-white">
-              VIXEO
+              TELEVO
             </span>
-            <span className="text-xs sm:text-sm font-extrabold px-1.5 py-0.5 rounded bg-gradient-to-r from-brand-primary to-brand-secondary text-brand-bg font-heading uppercase">
-              TV
+            <span className="text-xs sm:text-sm font-black px-1.5 py-0.5 rounded bg-gradient-to-r from-brand-primary to-brand-secondary text-brand-bg font-heading uppercase tracking-wide">
+              IPTV
             </span>
           </div>
           <span className="text-[9px] uppercase tracking-widest text-slate-300 font-bold mt-0.5">
-            Ultra HD Streams
+            4K Ultra Streaming
           </span>
         </div>
       )}

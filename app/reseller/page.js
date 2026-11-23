@@ -21,8 +21,8 @@ import { resellerCreditPackages, resellerFaq } from '@/data/pricing';
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — IPTV Reseller Panel & Credits | Start Your IPTV Business',
-  description: 'Launch your branded IPTV service with VixeoTV. 120 to 600 credits from $399 with dedicated Xtream Codes panel, sub-reseller access, free trials, and 24/7 VIP support.',
+  title: 'Televo IPTV Reseller Program — Start Your Profitable IPTV Business',
+  description: 'Launch your branded IPTV service with Televo IPTV. 120 to 600 credits from $399 with dedicated Xtream Codes panel, sub-reseller access, free trials, and 24/7 VIP support.',
   keywords: [
     'IPTV reseller',
     'buy IPTV credits',
@@ -30,7 +30,7 @@ export const metadata = {
     'start IPTV business',
     'Xtream Codes reseller panel',
     'cheap IPTV credits',
-    'VixeoTV reseller program',
+    'Televo IPTV reseller program',
     'IPTV sub-reseller'
   ],
   alternates: {
@@ -47,14 +47,14 @@ export default function ResellerPage() {
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'VixeoTV IPTV Reseller Panel & Credits',
+    name: 'Televo IPTV Reseller Panel & Credits',
     description: 'High-margin IPTV reseller program with dedicated Xtream Codes panel, credits that never expire, and sub-reseller management.',
     image: [
       `${siteConfig.domain}/images/hero-tv-show.jpg`,
       `${siteConfig.domain}/images/hero-sports.jpg`
     ],
-    sku: 'VIXEOTV-RESELLER-PANEL',
-    mpn: 'VIXEOTV-CREDITS-PANEL',
+    sku: 'TELEVO-RESELLER-PANEL',
+    mpn: 'TELEVO-CREDITS-PANEL',
     brand: {
       '@type': 'Brand',
       name: siteConfig.name,
@@ -160,7 +160,7 @@ export default function ResellerPage() {
       <PageHeader
         badge="Official Reseller Program"
         title="Start Your Own IPTV Business with"
-        titleAccent="VixeoTV Credits"
+        titleAccent="Televo IPTV Credits"
         description="Launch an independent, high-margin IPTV streaming business with our enterprise infrastructure. Get access to an official Xtream Codes management panel, generate unlimited free test lines, enjoy credits that never expire, and scale with sub-reseller controls."
         breadcrumbs={breadcrumbs}
       />
@@ -318,7 +318,7 @@ export default function ResellerPage() {
               </div>
             </div>
             <a
-              href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello VixeoTV support, I want to request a demo of the IPTV Reseller Panel.')}`}
+              href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello Televo IPTV support, I want to request a demo of the IPTV Reseller Panel.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-primary text-brand-bg hover:shadow-glow-primary transition-all shrink-0"
@@ -335,7 +335,7 @@ export default function ResellerPage() {
                 Operational Excellence
               </span>
               <h2 className="text-3xl font-black text-white uppercase tracking-tight mt-1 mb-4">
-                VixeoTV Reseller Platform Advantages
+                Televo IPTV Reseller Platform Advantages
               </h2>
               <p className="text-brand-text-secondary text-sm sm:text-base leading-relaxed">
                 Everything required to establish, operate, and scale an independent IPTV operation with industry-leading stream retention and stability.

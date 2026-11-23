@@ -1,78 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
-    <radialGradient id="ogBgGlow" cx="50%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#141B2D" />
-      <stop offset="60%" stop-color="#0E131F" />
-      <stop offset="100%" stop-color="#080B11" />
+    <!-- Background Gradients -->
+    <radialGradient id="meshGrad1" cx="20%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#00F59B" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#00D284" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#06080F" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="ogBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00D4FF" />
-      <stop offset="50%" stop-color="#00B8DE" />
-      <stop offset="100%" stop-color="#7928CA" />
+    <radialGradient id="meshGrad2" cx="85%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#06080F" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="meshGrad3" cx="50%" cy="95%" r="55%">
+      <stop offset="0%" stop-color="#FF5C38" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#FF5C38" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#06080F" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Linear Brand Gradients -->
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F59B" />
+      <stop offset="100%" stop-color="#00D284" />
     </linearGradient>
-    <linearGradient id="ogTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#CBD5E1" />
+
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#6366F1" />
     </linearGradient>
-    <filter id="ogGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="15" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141B2D" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0B0F19" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F59B" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#FF5C38" stop-opacity="0.4" />
+    </linearGradient>
+
+    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F59B" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#ogBgGlow)" />
-  
-  <!-- Subtle Grid Lines -->
-  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
-    <line x1="0" y1="100" x2="1200" y2="100" />
-    <line x1="0" y1="200" x2="1200" y2="200" />
-    <line x1="0" y1="300" x2="1200" y2="300" />
-    <line x1="0" y1="400" x2="1200" y2="400" />
-    <line x1="0" y1="500" x2="1200" y2="500" />
-    <line x1="200" y1="0" x2="200" y2="630" />
-    <line x1="400" y1="0" x2="400" y2="630" />
-    <line x1="600" y1="0" x2="600" y2="630" />
-    <line x1="800" y1="0" x2="800" y2="630" />
-    <line x1="1000" y1="0" x2="1000" y2="630" />
+  <!-- Deep Obsidian Dark Base -->
+  <rect width="1200" height="630" fill="#06080F" />
+
+  <!-- Ambient Light Meshes -->
+  <rect width="1200" height="630" fill="url(#meshGrad1)" />
+  <rect width="1200" height="630" fill="url(#meshGrad2)" />
+  <rect width="1200" height="630" fill="url(#meshGrad3)" />
+
+  <!-- Subtle Cyber Tech Grid Pattern -->
+  <g opacity="0.12" stroke="#FFFFFF" stroke-width="0.8">
+    <line x1="0" y1="90" x2="1200" y2="90" stroke-dasharray="3 6" />
+    <line x1="0" y1="180" x2="1200" y2="180" stroke-dasharray="3 6" />
+    <line x1="0" y1="270" x2="1200" y2="270" stroke-dasharray="3 6" />
+    <line x1="0" y1="360" x2="1200" y2="360" stroke-dasharray="3 6" />
+    <line x1="0" y1="450" x2="1200" y2="450" stroke-dasharray="3 6" />
+    <line x1="0" y1="540" x2="1200" y2="540" stroke-dasharray="3 6" />
+
+    <line x1="150" y1="0" x2="150" y2="630" stroke-dasharray="3 6" />
+    <line x1="300" y1="0" x2="300" y2="630" stroke-dasharray="3 6" />
+    <line x1="450" y1="0" x2="450" y2="630" stroke-dasharray="3 6" />
+    <line x1="600" y1="0" x2="600" y2="630" stroke-dasharray="3 6" />
+    <line x1="750" y1="0" x2="750" y2="630" stroke-dasharray="3 6" />
+    <line x1="900" y1="0" x2="900" y2="630" stroke-dasharray="3 6" />
+    <line x1="1050" y1="0" x2="1050" y2="630" stroke-dasharray="3 6" />
   </g>
 
-  <!-- Glowing Aura -->
-  <circle cx="600" cy="220" r="280" fill="#00D4FF" opacity="0.12" filter="url(#ogGlow)" />
-  <circle cx="750" cy="280" r="220" fill="#7928CA" opacity="0.12" filter="url(#ogGlow)" />
+  <!-- Glowing Outer Frame Border -->
+  <rect x="25" y="25" width="1150" height="580" rx="28" fill="none" stroke="url(#borderGrad)" stroke-width="1.8" />
+  <rect x="35" y="35" width="1130" height="560" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1" />
 
-  <!-- Logo Mark in Center -->
-  <g transform="translate(530, 90) scale(1.4)">
-    <rect x="6" y="8" width="88" height="80" rx="20" fill="#0E131F" stroke="url(#ogBrandGrad)" stroke-width="3.5" />
-    <circle cx="82" cy="18" r="4" fill="#00D4FF" />
-    <path d="M25 28 L45 70 C47 74 53 74 55 70 L75 28 L63 28 L50 56 L37 28 Z" fill="url(#ogBrandGrad)" />
-    <polygon points="46,41 59,48.5 46,56" fill="#FFFFFF" />
+  <!-- Corner Glowing Tech Accents -->
+  <circle cx="25" cy="25" r="4" fill="#00F59B" />
+  <circle cx="1175" cy="25" r="4" fill="#6366F1" />
+  <circle cx="25" cy="605" r="4" fill="#FF5C38" />
+  <circle cx="1175" cy="605" r="4" fill="#00F59B" />
+
+  <!-- TOP PILL BADGE -->
+  <g transform="translate(600, 68)">
+    <rect x="-180" y="0" width="360" height="38" rx="19" fill="#0E1626" stroke="#00F59B" stroke-opacity="0.4" stroke-width="1.2" />
+    <circle cx="-150" cy="19" r="4" fill="#00F59B" />
+    <text x="0" y="24" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="2.5" fill="#00F59B" text-anchor="middle">
+      PREMIUM 4K &amp; 60FPS STREAMING
+    </text>
   </g>
 
-  <!-- Brand Title -->
-  <text x="600" y="300" font-family="'Outfit', 'Inter', sans-serif" font-size="64" font-weight="900" letter-spacing="2" fill="#FFFFFF" text-anchor="middle">
-    VIXEO<tspan fill="#00D4FF">TV</tspan>
-  </text>
+  <!-- BRAND LOGO MARK & NAME -->
+  <g transform="translate(600, 165)">
+    <!-- Television Emblem Box -->
+    <g transform="translate(-250, -42)">
+      <rect x="0" y="4" width="76" height="72" rx="20" fill="#0B0F19" stroke="url(#emeraldGrad)" stroke-width="3" />
+      <!-- Antenna stems -->
+      <line x1="24" y1="4" x2="14" y2="-8" stroke="#00F59B" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="52" y1="4" x2="62" y2="-8" stroke="#00F59B" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="14" cy="-8" r="2.5" fill="#00F59B" />
+      <circle cx="62" cy="-8" r="2.5" fill="#00F59B" />
+      <!-- Stylized Play Chevron -->
+      <polygon points="30,24 54,40 30,56" fill="url(#emeraldGrad)" />
+      <!-- Live dot -->
+      <circle cx="64" cy="14" r="3.5" fill="#00F59B" />
+    </g>
 
-  <!-- Tagline -->
-  <text x="600" y="360" font-family="'Inter', sans-serif" font-size="28" font-weight="700" fill="url(#ogTextGrad)" text-anchor="middle">
-    Next-Gen Ultra HD IPTV Streaming Experience
-  </text>
-
-  <!-- Key Pills -->
-  <g transform="translate(230, 420)">
-    <rect x="0" y="0" width="220" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(0,212,255,0.3)" />
-    <text x="110" y="30" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#00D4FF" text-anchor="middle">⚡ 4K &amp; 60FPS Streams</text>
-
-    <rect x="250" y="0" width="230" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(0,212,255,0.3)" />
-    <text x="365" y="30" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#00D4FF" text-anchor="middle">🛡️ Anti-Freeze v2.0</text>
-
-    <rect x="510" y="0" width="230" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(0,212,255,0.3)" />
-    <text x="625" y="30" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#00D4FF" text-anchor="middle">📱 Universal Devices</text>
+    <!-- Brand Typography -->
+    <text x="-155" y="16" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="3" fill="#FFFFFF">
+      TELEVO <tspan fill="url(#emeraldGrad)">IPTV</tspan>
+    </text>
   </g>
 
-  <!-- Domain and WhatsApp Footer -->
-  <text x="600" y="550" font-family="'Inter', sans-serif" font-size="20" font-weight="600" fill="#94A3B8" text-anchor="middle">
-    www.vixeotv.net • 24/7 Dedicated Support &amp; Instant Setup
+  <!-- MAIN SUBHEAD / VALUE PROPOSITION -->
+  <text x="600" y="260" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    25,000+ Live Channels • 60,000+ VOD Movies &amp; Series
   </text>
+  <text x="600" y="295" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#94A3B8" text-anchor="middle">
+    Engineered with Anti-Freeze v2.0 Technology for 100% Buffer-Free Streaming
+  </text>
+
+  <!-- 4 FEATURE CARDS ROW -->
+  <g transform="translate(70, 335)">
+    <!-- Card 1: 4K UHD & 60FPS -->
+    <g transform="translate(0, 0)">
+      <rect width="245" height="135" rx="18" fill="url(#cardGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2" />
+      <rect x="18" y="18" width="40" height="40" rx="10" fill="#00F59B" fill-opacity="0.12" stroke="#00F59B" stroke-opacity="0.3" />
+      <!-- 4K Icon -->
+      <text x="38" y="44" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="900" fill="#00F59B" text-anchor="middle">4K</text>
+      <text x="18" y="86" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Ultra HD 4K</text>
+      <text x="18" y="108" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">60 FPS Live Sports &amp; PPV</text>
+    </g>
+
+    <!-- Card 2: Anti-Freeze v2.0 -->
+    <g transform="translate(268, 0)">
+      <rect width="245" height="135" rx="18" fill="url(#cardGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2" />
+      <rect x="18" y="18" width="40" height="40" rx="10" fill="#6366F1" fill-opacity="0.12" stroke="#6366F1" stroke-opacity="0.3" />
+      <!-- Shield / Lightning Icon -->
+      <path d="M38,24 L30,42 L37,42 L35,52 L46,36 L39,36 Z" fill="#818CF8" />
+      <text x="18" y="86" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Anti-Freeze v2.0</text>
+      <text x="18" y="108" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">Zero Stutter Balancing</text>
+    </g>
+
+    <!-- Card 3: Universal Compatibility -->
+    <g transform="translate(536, 0)">
+      <rect width="245" height="135" rx="18" fill="url(#cardGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2" />
+      <rect x="18" y="18" width="40" height="40" rx="10" fill="#FF5C38" fill-opacity="0.12" stroke="#FF5C38" stroke-opacity="0.3" />
+      <!-- Screen Icon -->
+      <rect x="28" y="27" width="20" height="15" rx="2" fill="none" stroke="#FF5C38" stroke-width="2" />
+      <line x1="38" y1="42" x2="38" y2="47" stroke="#FF5C38" stroke-width="2" />
+      <line x1="33" y1="47" x2="43" y2="47" stroke="#FF5C38" stroke-width="2" />
+      <text x="18" y="86" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">All Devices</text>
+      <text x="18" y="108" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">Firestick, Smart TV, iOS</text>
+    </g>
+
+    <!-- Card 4: Fast Activation -->
+    <g transform="translate(804, 0)">
+      <rect width="256" height="135" rx="18" fill="url(#cardGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2" />
+      <rect x="18" y="18" width="40" height="40" rx="10" fill="#00F59B" fill-opacity="0.12" stroke="#00F59B" stroke-opacity="0.3" />
+      <!-- Clock Icon -->
+      <circle cx="38" cy="38" r="10" fill="none" stroke="#00F59B" stroke-width="2" />
+      <polyline points="38,32 38,38 42,41" fill="none" stroke="#00F59B" stroke-width="2" stroke-linecap="round" />
+      <text x="18" y="86" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Fast Activation</text>
+      <text x="18" y="108" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">Xtream Codes in Minutes</text>
+    </g>
+  </g>
+
+  <!-- FOOTER BAR -->
+  <g transform="translate(600, 535)">
+    <!-- Domain Badge -->
+    <rect x="-240" y="-18" width="480" height="38" rx="19" fill="#0B0F19" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+    <circle cx="-210" cy="1" r="4.5" fill="#00F59B" />
+    <text x="0" y="6" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+      www.televoiptv.net <tspan fill="#64748B">•</tspan> <tspan fill="#00F59B">24/7 WhatsApp Support</tspan>
+    </text>
+  </g>
 </svg>

@@ -1,32 +1,8 @@
 export const retailSubscriptionPlans = [
   {
-    id: '1-month',
-    name: '1 Month',
-    badge: null,
-    duration: '1 Month Access',
-    price: 14.99,
-    period: '/month',
-    monthlyEquivalent: '$14.99/mo',
-    billingNote: 'Billed once for 1 month',
-    description: 'Perfect for testing VixeoTV IPTV high-speed streaming infrastructure with zero long-term commitment.',
-    popular: false,
-    savingsText: null,
-    features: [
-      'Full Live TV & international entertainment channels',
-      'Ultra HD 4K & Full HD 60FPS streaming quality',
-      '99.9% Uptime with Anti-Freeze v2.0 technology',
-      'Electronic Program Guide (EPG) included',
-      'Instant IPTV activation with Xtream Codes & M3U',
-      'Compatible with Smart TVs, Firestick, Android & Apple',
-      '24/7 WhatsApp customer care & setup guidance'
-    ],
-    ctaText: 'Get 1 Month Plan',
-    whatsappMessage: 'Hello VixeoTV support, I want to subscribe to the 1 Month Plan ($14.99).'
-  },
-  {
     id: '3-months',
     name: '3 Months',
-    badge: 'SAVE 22%',
+    badge: 'Quarterly',
     duration: '3 Months Access',
     price: 35.00,
     period: '/quarter',
@@ -34,7 +10,7 @@ export const retailSubscriptionPlans = [
     billingNote: 'Billed once every 3 months',
     description: 'Great balance of flexibility and value for seasonal live sports, PPV events, and family movie nights.',
     popular: false,
-    savingsText: 'Save 22% vs monthly',
+    savingsText: 'Flexible 3-Month Plan',
     features: [
       'Full Live TV & international entertainment channels',
       'Ultra HD 4K & Full HD 60FPS streaming quality',
@@ -45,12 +21,12 @@ export const retailSubscriptionPlans = [
       '24/7 WhatsApp customer care & setup guidance'
     ],
     ctaText: 'Get 3 Months Plan',
-    whatsappMessage: 'Hello VixeoTV support, I want to subscribe to the 3 Months Plan ($35.00).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to subscribe to the 3 Months Plan ($35.00).'
   },
   {
     id: '6-months',
     name: '6 Months',
-    badge: 'SAVE 44%',
+    badge: 'SAVE 30%',
     duration: '6 Months Access',
     price: 49.99,
     period: '/6-months',
@@ -58,7 +34,7 @@ export const retailSubscriptionPlans = [
     billingNote: 'Billed once every 6 months',
     description: 'Six months of uninterrupted high-definition live television, global sports leagues, and on-demand entertainment.',
     popular: false,
-    savingsText: 'Save 44% vs monthly',
+    savingsText: 'Save vs quarterly',
     features: [
       'Full Live TV & international entertainment channels',
       'Ultra HD 4K & Full HD 60FPS streaming quality',
@@ -69,7 +45,7 @@ export const retailSubscriptionPlans = [
       'Priority routing & 24/7 WhatsApp support'
     ],
     ctaText: 'Get 6 Months Plan',
-    whatsappMessage: 'Hello VixeoTV support, I want to subscribe to the 6 Months Plan ($49.99).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to subscribe to the 6 Months Plan ($49.99).'
   },
   {
     id: '1-year',
@@ -82,7 +58,7 @@ export const retailSubscriptionPlans = [
     billingNote: 'Billed once annually',
     description: 'Our most popular IPTV subscription offering maximum long-term stability, dedicated CDN bandwidth, and the best annual value.',
     popular: true,
-    savingsText: 'Save 61% vs monthly',
+    savingsText: 'Best Value • $5.83/mo',
     features: [
       'Full Live TV & international entertainment channels',
       'Ultra HD 4K & Full HD 60FPS streaming quality',
@@ -93,32 +69,7 @@ export const retailSubscriptionPlans = [
       'Priority 24/7 dedicated WhatsApp support desk'
     ],
     ctaText: 'Get 1 Year Plan',
-    whatsappMessage: 'Hello VixeoTV support, I want to subscribe to the 12 Months (1 Year) Plan ($69.99).'
-  },
-  {
-    id: '2-years',
-    name: '24 Months',
-    badge: 'Best Value',
-    duration: '2 Years Access',
-    price: 119.99,
-    period: '/2-years',
-    monthlyEquivalent: '$5.00/mo',
-    billingNote: 'Billed once every 2 years',
-    description: 'The ultimate cord-cutting IPTV package with our lowest monthly equivalent rate and VIP priority server routing.',
-    popular: false,
-    savingsText: 'Save 67% vs monthly',
-    features: [
-      'Full Live TV & international entertainment channels',
-      'Ultra HD 4K & Full HD 60FPS streaming quality',
-      'VIP low-latency CDN server pool with maximum stability',
-      'Comprehensive real-time EPG TV guide',
-      'Instant VIP account provisioning (Xtream Codes API & M3U URL)',
-      'Universal multi-device compatibility guarantee',
-      'Free server updates & playlist migrations',
-      'Dedicated VIP WhatsApp agent on standby 24/7'
-    ],
-    ctaText: 'Get 2 Years Plan',
-    whatsappMessage: 'Hello VixeoTV support, I want to subscribe to the 24 Months (2 Years) Plan ($119.99).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to subscribe to the 12 Months (1 Year) Plan ($69.99).'
   }
 ];
 
@@ -151,7 +102,7 @@ export const resellerCreditPackages = [
       '24/7 dedicated VIP WhatsApp support desk'
     ],
     ctaText: 'Order 120 Credits',
-    whatsappMessage: 'Hello VixeoTV support, I want to order the 120 Credits Reseller Panel ($399).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to order the 120 Credits Reseller Panel ($399).'
   },
   {
     id: '240-credits',
@@ -177,7 +128,7 @@ export const resellerCreditPackages = [
       '24/7 dedicated VIP WhatsApp support desk'
     ],
     ctaText: 'Order 240 Credits',
-    whatsappMessage: 'Hello VixeoTV support, I want to order the 240 Credits Reseller Panel ($799).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to order the 240 Credits Reseller Panel ($799).'
   },
   {
     id: '360-credits',
@@ -203,7 +154,7 @@ export const resellerCreditPackages = [
       '24/7 dedicated VIP WhatsApp support desk'
     ],
     ctaText: 'Order 360 Credits',
-    whatsappMessage: 'Hello VixeoTV support, I want to order the 360 Credits Reseller Panel ($1199).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to order the 360 Credits Reseller Panel ($1199).'
   },
   {
     id: '480-credits',
@@ -229,7 +180,7 @@ export const resellerCreditPackages = [
       '24/7 dedicated VIP WhatsApp support desk'
     ],
     ctaText: 'Order 480 Credits',
-    whatsappMessage: 'Hello VixeoTV support, I want to order the 480 Credits Reseller Panel ($1599).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to order the 480 Credits Reseller Panel ($1599).'
   },
   {
     id: '600-credits',
@@ -255,7 +206,7 @@ export const resellerCreditPackages = [
       '24/7 dedicated VIP WhatsApp support desk'
     ],
     ctaText: 'Order 600 Credits',
-    whatsappMessage: 'Hello VixeoTV support, I want to order the 600 Credits Reseller Panel ($1999).'
+    whatsappMessage: 'Hello Televo IPTV support, I want to order the 600 Credits Reseller Panel ($1999).'
   }
 ];
 
@@ -274,7 +225,7 @@ export const resellerFaq = [
   },
   {
     question: 'Can I create sub-resellers under my panel?',
-    answer: 'Yes. All VixeoTV reseller panel packages include full sub-reseller creation privileges. You can transfer credits from your balance to your sub-resellers at your own custom wholesale rates.'
+    answer: 'Yes. All Televo IPTV reseller panel packages include full sub-reseller creation privileges. You can transfer credits from your balance to your sub-resellers at your own custom wholesale rates.'
   },
   {
     question: 'What management panel is provided?',
@@ -291,7 +242,7 @@ export const connectionOptions = [
 export const pricingGuarantees = [
   {
     title: 'Instant IPTV Activation',
-    description: 'Receive your VixeoTV IPTV server credentials and setup instructions within minutes of payment confirmation.'
+    description: 'Receive your Televo IPTV server credentials and setup instructions within minutes of payment confirmation.'
   },
   {
     title: 'Transparent Cord-Cutting',

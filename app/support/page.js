@@ -9,8 +9,8 @@ import {
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — 24/7 Technical Support | Live Assistance & Helpdesk',
-  description: 'Get immediate technical support for VixeoTV IPTV. Live 24/7 assistance on WhatsApp for player setup, playlist URLs, and stream troubleshooting.',
+  title: 'Televo IPTV Support Center — 24/7 Live Assistance & Troubleshooting',
+  description: 'Get immediate technical support for Televo IPTV. Live 24/7 assistance on WhatsApp for player setup, playlist URLs, and stream troubleshooting.',
   alternates: {
     canonical: `${siteConfig.domain}/support`,
   },
@@ -45,7 +45,7 @@ export default function SupportPage() {
       <PageHeader
         badge="24/7 Dedicated IPTV Helpdesk"
         title="24/7 Dedicated Support for Your"
-        titleAccent="VixeoTV IPTV Streaming"
+        titleAccent="Televo IPTV Streaming"
         description="Whether you need assistance configuring your IPTV player, renewing your subscription, or troubleshooting live sports streams, our technical specialists are available 24/7 on WhatsApp."
         breadcrumbs={breadcrumbs}
       />
@@ -66,7 +66,7 @@ export default function SupportPage() {
                   Live WhatsApp IPTV Assistance
                 </h2>
                 <p className="text-sm text-brand-text-secondary leading-relaxed mb-4">
-                  Connect directly with our technicians for instant VixeoTV IPTV account provisioning, step-by-step remote <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">installation advice</Link>, and connection diagnostics across all <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices</Link>.
+                  Connect directly with our technicians for instant Televo IPTV account provisioning, step-by-step remote <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">installation advice</Link>, and connection diagnostics across all <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices</Link>.
                 </p>
                 <div className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -92,7 +92,7 @@ export default function SupportPage() {
               href="/setup"
               className="rounded-2xl bg-brand-bg-secondary p-6 border border-white/5 hover:border-brand-primary/40 transition-all hover:-translate-y-1 group"
             >
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <BookOpen className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold font-heading text-white mb-2">
@@ -111,7 +111,7 @@ export default function SupportPage() {
               href="/faq"
               className="rounded-2xl bg-brand-bg-secondary p-6 border border-white/5 hover:border-brand-primary/40 transition-all hover:-translate-y-1 group"
             >
-              <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-brand-secondary/10 text-brand-secondary-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <HelpCircle className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold font-heading text-white mb-2">
@@ -137,7 +137,7 @@ export default function SupportPage() {
                 Email Helpdesk
               </h3>
               <p className="text-xs text-brand-text-secondary leading-relaxed mb-4">
-                Prefer email correspondence? Submit your technical inquiry directly via our <Link href="/contact" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">contact desk</Link> or email support@vixeotv.net.
+                Prefer email correspondence? Submit your technical inquiry directly via our <Link href="/contact" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">contact desk</Link> or email {siteConfig.email}.
               </p>
               <span className="text-xs font-bold text-brand-primary flex items-center gap-1">
                 <span>Contact Desk</span>
@@ -174,7 +174,7 @@ export default function SupportPage() {
       </section>
 
       <CTASection
-        title="Ready to Get Started with VixeoTV IPTV?"
+        title="Ready to Get Started with Televo IPTV?"
         subtitle={
           <>
             Select your <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription plan</Link>, receive instant credentials, and let our 24/7 WhatsApp support team guide your <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">device setup</Link>.

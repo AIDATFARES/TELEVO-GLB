@@ -1,15 +1,15 @@
-# VixeoTV — Premium Ultra HD IPTV Website
+# Televo IPTV — Premium 4K Ultra HD IPTV Website
 
-Production Domain: [https://www.vixeotv.net/](https://www.vixeotv.net/)  
+Production Domain: [https://www.televoiptv.net/](https://www.televoiptv.net/)  
 Support WhatsApp: [https://wa.me/447882781998](https://wa.me/447882781998)
 
-A complete, high-performance, original IPTV web application built from scratch with Next.js 16.3.0, React 19, Tailwind CSS, and pure JavaScript / JSX (`.js`, `.jsx` only).
+A complete, high-performance, original IPTV web application built with Next.js 16.3.0, React 19, Tailwind CSS, and pure JavaScript / JSX (`.js`, `.jsx` only).
 
 ---
 
 ## 🚀 Key Features & Architecture
 
-- **Dark Premium Aesthetic**: Custom VixeoTV design system with deep obsidian void backgrounds (`#080B11`, `#0E131F`), vibrant electric cyan highlights (`#00D4FF`), and ultraviolet gradients (`#7928CA`).
+- **Dark Modern Cyber Aesthetic**: Custom Televo IPTV design system with pitch space black / obsidian backgrounds (`#06080F`, `#0B0F19`), vibrant cyber emerald highlights (`#00F59B`), and electric indigo/violet gradients (`#6366F1`).
 - **Complete Page Ecosystem**:
   - `/` — High-converting homepage with live broadcast preview, trust pills, features, pricing, channels, devices, setup guides, and FAQ.
   - `/pricing` — Interactive duration tabs (1, 3, 6, 12, 24 months), multi-device connection selector, and direct WhatsApp order links.
@@ -23,15 +23,14 @@ A complete, high-performance, original IPTV web application built from scratch w
   - `/contact` — Interactive message composer with direct WhatsApp pre-fill and email information.
   - `/support` — 24/7 dedicated support portal with WhatsApp quick links and troubleshooting steps.
   - `/blog` & `/blog/[slug]` — SEO-optimized technical guides with `Article` schema, reading time, and internal linking.
-  - `/legal/privacy`, `/legal/terms`, `/legal/refund-policy`, `/legal/cookies` — Comprehensive legal terms with configurable placeholders.
+  - `/legal/privacy`, `/legal/terms`, `/legal/refund-policy`, `/legal/cookies` — Comprehensive legal terms.
 - **Strict SEO Architecture**:
   - Exactly one `<h1>` per page.
-  - Unique meta title and description per page.
-  - Self-referencing canonicals using `https://www.vixeotv.net/`.
+  - High-converting, keyword-optimized marketing meta titles and descriptions for every page.
+  - Self-referencing canonicals using `https://www.televoiptv.net/`.
   - Dynamic `sitemap.xml` generated automatically via Next.js metadata API.
   - Clean `robots.txt` pointing to sitemap.
   - Structured data (`Organization`, `WebSite`, `BreadcrumbList`, `Product`, `HowTo`, `FAQPage`, `Article`).
-- **Zero Reference Brand Leaks**: Absolutely zero mentions of `Strimo` / `StrimoIPTV` / `strimoiptv.com`.
 - **Pure JavaScript**: Zero `.ts` or `.tsx` files; strictly `.js` and `.jsx`.
 
 ---

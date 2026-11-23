@@ -8,8 +8,8 @@ import { CheckCircle2, MessageCircle, ArrowRight, ShieldCheck, HelpCircle } from
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — IPTV Setup & Installation Hub | Step-by-Step Guides',
-  description: 'Step-by-step installation guides for VixeoTV IPTV. Configure Amazon Firestick, Android TV, Apple TV, Smart TVs, and MAG boxes with ease in under 5 minutes.',
+  title: 'Televo IPTV Setup Guides — Quick 5-Minute Installation Tutorials',
+  description: 'Step-by-step guides to install Televo IPTV on Firestick, Android TV, Smart TVs, iOS, and PC. Download IPTV Smarters, TiviMate, or enter M3U credentials fast.',
   alternates: {
     canonical: `${siteConfig.domain}/setup`,
   },
@@ -42,10 +42,10 @@ export default function SetupHubPage() {
       <JsonLd data={breadcrumbSchema} />
 
       <PageHeader
-        badge="VixeoTV IPTV Setup &amp; Installation Center"
-        title="Set Up Your VixeoTV IPTV Subscription in Under"
+        badge="Televo IPTV Setup &amp; Installation Center"
+        title="Set Up Your Televo IPTV Subscription in Under"
         titleAccent="5 Minutes"
-        description="Select your streaming device below to follow our verified, step-by-step IPTV setup walkthroughs. From Amazon Firestick sideloading to Apple TV and Smart TV configuration, we make VixeoTV IPTV installation fast and effortless."
+        description="Select your streaming device below to follow our verified, step-by-step IPTV setup walkthroughs. From Amazon Firestick sideloading to Apple TV and Smart TV configuration, we make Televo IPTV installation fast and effortless."
         breadcrumbs={breadcrumbs}
       />
 
@@ -63,7 +63,7 @@ export default function SetupHubPage() {
                   1
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white font-heading">Active VixeoTV IPTV Subscription</h3>
+                  <h3 className="text-sm font-bold text-white font-heading">Active Televo IPTV Subscription</h3>
                   <p className="text-xs text-brand-text-secondary mt-1">
                     Order your preferred subscription plan to receive your authorized login credentials.{' '}
                     <Link href="/pricing" className="text-brand-primary underline">
@@ -106,7 +106,7 @@ export default function SetupHubPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl font-black font-heading text-white mb-3">
-              Select Your Device for VixeoTV IPTV Setup
+              Select Your Device for Televo IPTV Setup
             </h2>
             <p className="text-sm text-brand-text-secondary">
               Click your device below for tailored step-by-step instructions, player recommendations, and troubleshooting tips, or browse our <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices list</Link>:
@@ -124,7 +124,7 @@ export default function SetupHubPage() {
             <MessageCircle className="w-6 h-6" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white mb-3">
-            Need Personalized VixeoTV IPTV Setup Assistance?
+            Need Personalized Televo IPTV Setup Assistance?
           </h2>
           <p className="text-sm text-brand-text-secondary max-w-xl mx-auto mb-6">
             Our technical <Link href="/support" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">support engineers</Link> are available on WhatsApp to walk you through IPTV player configuration step-by-step in real time. You can also view our <Link href="/faq" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">troubleshooting FAQ</Link>.
@@ -160,7 +160,7 @@ export default function SetupHubPage() {
         title="Ready to Experience Premium IPTV Streaming?"
         subtitle={
           <>
-            <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe to VixeoTV IPTV now</Link>, receive your credentials instantly, and enjoy live sports and 4K cinema across all your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices</Link>.
+            <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe to Televo IPTV now</Link>, receive your credentials instantly, and enjoy live sports and 4K cinema across all your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices</Link>.
           </>
         }
       />

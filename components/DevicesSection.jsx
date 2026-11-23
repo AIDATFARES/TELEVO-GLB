@@ -49,7 +49,7 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
               </span>
             </h2>
             <p className="text-brand-text-secondary text-base sm:text-lg leading-relaxed">
-              From 85-inch living room OLED TVs to pocket iPhones and travel laptops — VixeoTV runs natively on 100% of major streaming devices with zero lag and instant 2-minute activation on all <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plans</Link>.
+              From 85-inch living room OLED TVs to pocket iPhones and travel laptops — Televo IPTV runs natively on 100% of major streaming devices with zero lag and instant 2-minute activation on all <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plans</Link>.
             </p>
           </div>
         )}
@@ -158,8 +158,8 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                   {/* Bottom Bezel with Metallic Stand Accent */}
                   <div className="bg-[#0A0E17] py-2 px-4 flex items-center justify-between text-[10px] text-slate-300 border-t border-white/5">
                     <div className="flex items-center gap-1.5 font-heading font-black tracking-wider text-brand-primary">
-                      <span>VIXEO</span>
-                      <span className="text-white">TV</span>
+                      <span>TELEVO</span>
+                      <span className="text-white">IPTV</span>
                     </div>
                     <span className="text-slate-300">Certified Player Feed • Ultra Low Latency</span>
                   </div>
@@ -267,7 +267,7 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                   </Link>
 
                   <a
-                    href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent(`Hello VixeoTV, I need help setting up on my ${activeDevice.name}`)}`}
+                    href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent(`Hello Televo IPTV, I need help setting up on my ${activeDevice.name}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-black transition-all"
@@ -407,7 +407,7 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                     Already Have a Preferred Player Installed?
                   </h3>
                   <p className="text-xs sm:text-sm text-brand-text-secondary leading-relaxed">
-                    VixeoTV is fully open and compatible with any IPTV app in the world. Connect in seconds via Xtream Codes API, standard M3U/M3U8 URLs, or MAG Stalker portals — check out our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">configuration guides</Link> or view our <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">channel list</Link>.
+                    Televo IPTV is fully open and compatible with any IPTV app in the world. Connect in seconds via Xtream Codes API, standard M3U/M3U8 URLs, or MAG Stalker portals — check out our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">configuration guides</Link> or view our <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">channel list</Link>.
                   </p>
                 </div>
 
@@ -444,7 +444,7 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
 
               <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
                 <a
-                  href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello VixeoTV, I need help setting up my device.')}`}
+                  href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello Televo IPTV, I need help setting up my device.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all font-heading"

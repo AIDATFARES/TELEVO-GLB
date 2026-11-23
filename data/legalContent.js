@@ -2,12 +2,12 @@ export const legalPolicies = {
   privacy: {
     title: 'Privacy Policy',
     lastUpdated: 'March 2026',
-    metaTitle: 'VixeoTV — Privacy Policy | Customer Data Protection',
-    metaDescription: 'Read the official VixeoTV Privacy Policy to learn how we protect your personal information, process streaming data, and maintain customer privacy.',
+    metaTitle: 'Privacy Policy — Televo IPTV Customer Data Protection & Security',
+    metaDescription: 'Read the official Televo IPTV Privacy Policy. Learn how we safeguard your personal information, protect streaming data, and ensure customer privacy.',
     sections: [
       {
         heading: '1. Information We Collect',
-        content: `At VixeoTV (accessible at https://www.vixeotv.net), we take your privacy and personal data protection seriously. When you use our website or purchase an [IPTV subscription](/pricing), we may collect the following information:
+        content: `At Televo IPTV (accessible at https://www.televoiptv.net), we take your privacy and personal data protection seriously. When you use our website or purchase an [IPTV subscription](/pricing), we may collect the following information:
 - Contact details provided by you (such as your email address, WhatsApp contact number, or support correspondence).
 - Technical data necessary for service activation, such as device model, player format (M3U / Xtream Codes), or MAC address for set-top box activation (refer to our [setup guides](/setup)).
 - Anonymized technical logs related to connection stability and stream quality.`
@@ -30,19 +30,19 @@ export const legalPolicies = {
       },
       {
         heading: '5. Your Rights & Data Inquiries',
-        content: `You have the right to request access to, correction of, or deletion of your personal account data at any time. To exercise these rights or inquire about our privacy standards, contact our support team at support@vixeotv.net or via our [contact page](/contact).`
+        content: `You have the right to request access to, correction of, or deletion of your personal account data at any time. To exercise these rights or inquire about our privacy standards, contact our support team at support@televoiptv.net or via our [contact page](/contact).`
       }
     ]
   },
   terms: {
     title: 'Terms of Service',
     lastUpdated: 'March 2026',
-    metaTitle: 'VixeoTV — Terms of Service | Subscription Agreement',
-    metaDescription: 'Review the VixeoTV Terms of Service governing subscription access, acceptable usage, connection limits, and technical service delivery.',
+    metaTitle: 'Terms of Service — Televo IPTV Subscription Agreement & Usage Rules',
+    metaDescription: 'Review the Televo IPTV Terms of Service governing subscription access, acceptable usage, multi-device connection limits, and technical service delivery.',
     sections: [
       {
         heading: '1. Acceptance of Terms',
-        content: `By accessing the VixeoTV website (https://www.vixeotv.net) or purchasing any [IPTV subscription plan](/pricing), you acknowledge and agree to be bound by these Terms of Service. If you do not agree to these terms, please discontinue using our service.`
+        content: `By accessing the Televo IPTV website (https://www.televoiptv.net) or purchasing any [IPTV subscription plan](/pricing), you acknowledge and agree to be bound by these Terms of Service. If you do not agree to these terms, please discontinue using our service.`
       },
       {
         heading: '2. Subscription Delivery & Activation',
@@ -54,7 +54,7 @@ export const legalPolicies = {
       },
       {
         heading: '4. Customer Responsibility & Technical Requirements',
-        content: `Customers are responsible for ensuring they possess compatible hardware (see our [supported devices](/devices)) and an adequate internet connection (recommended minimum 15 Mbps for HD, 30+ Mbps for 4K). VixeoTV cannot be held liable for streaming interruptions resulting from local ISP throttling, hardware limitations, or unstable Wi-Fi.`
+        content: `Customers are responsible for ensuring they possess compatible hardware (see our [supported devices](/devices)) and an adequate internet connection (recommended minimum 15 Mbps for HD, 30+ Mbps for 4K). Televo IPTV cannot be held liable for streaming interruptions resulting from local ISP throttling, hardware limitations, or unstable Wi-Fi.`
       },
       {
         heading: '5. Service Modifications & Maintenance',
@@ -65,12 +65,12 @@ export const legalPolicies = {
   refundPolicy: {
     title: 'Refund Policy',
     lastUpdated: 'March 2026',
-    metaTitle: 'VixeoTV — Refund Policy | 24-Hour Resolution Guarantee',
-    metaDescription: 'Learn about the VixeoTV refund policy, technical assistance commitment, and 24-hour resolution guarantee for all IPTV subscriptions.',
+    metaTitle: 'Refund Policy — Televo IPTV Satisfaction Guarantee & Support Terms',
+    metaDescription: 'Review the Televo IPTV refund policy, technical assistance commitment, and 24-hour resolution guarantee for all new IPTV subscriptions.',
     sections: [
       {
         heading: '1. Our Customer Commitment',
-        content: `At VixeoTV, our top priority is ensuring that every customer experiences smooth, high-quality streaming. We provide detailed [IPTV setup guides](/setup) and direct one-on-one setup guidance via [WhatsApp support](/support) to assist with any configuration hurdle.`
+        content: `At Televo IPTV, our top priority is ensuring that every customer experiences smooth, high-quality streaming. We provide detailed [IPTV setup guides](/setup) and direct one-on-one setup guidance via [WhatsApp support](/support) to assist with any configuration hurdle.`
       },
       {
         heading: '2. 24-Hour Technical Resolution Window',
@@ -99,8 +99,8 @@ export const legalPolicies = {
   cookies: {
     title: 'Cookie Policy',
     lastUpdated: 'March 2026',
-    metaTitle: 'VixeoTV — Cookie Policy | Browsing Data & Preferences',
-    metaDescription: 'Learn how VixeoTV uses essential cookies and local storage to optimize user navigation, improve site speed, and preserve preferences.',
+    metaTitle: 'Cookie Policy — Televo IPTV Website Usage & Browser Preferences',
+    metaDescription: 'Learn how Televo IPTV uses essential cookies and local storage to optimize user navigation, improve site speed, and preserve user preferences.',
     sections: [
       {
         heading: '1. What Are Cookies?',
@@ -108,7 +108,7 @@ export const legalPolicies = {
       },
       {
         heading: '2. How We Use Cookies',
-        content: `VixeoTV uses cookies for essential functions:
+        content: `Televo IPTV uses cookies for essential functions:
 - Essential Cookies: Necessary for page routing, navigation, and theme rendering.
 - Performance & Analytics Cookies: Aggregated, non-personally identifiable metrics that help us evaluate which [setup guides](/setup) and [channel pages](/channels) are most useful to visitors.
 - Functional Preferences: Remembering your selected device filters or FAQ search terms.`

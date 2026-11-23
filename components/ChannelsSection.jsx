@@ -87,7 +87,7 @@ export default function ChannelsSection({ hideHeader = false }) {
               <span>Real Player Interface &amp; 4K Feeds</span>
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white mb-4 leading-tight">
-              World-Class Sports, Cinema &amp; Live Television on VixeoTV IPTV
+              World-Class Sports, Cinema &amp; Live Television on Televo IPTV
             </h2>
             <p className="text-brand-text-secondary text-base sm:text-lg leading-relaxed">
               Experience the actual high-definition player interface. Browse live 60FPS sports, international news networks, and thousands of 4K on-demand movies via our <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plans</Link> streamed directly through our <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Anti-Freeze servers</Link>.
@@ -260,7 +260,7 @@ export default function ChannelsSection({ hideHeader = false }) {
             </Link>
 
             <a
-              href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello VixeoTV, I want to ask about the channel lineup.')}`}
+              href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent('Hello Televo IPTV, I want to ask about the channel lineup.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-black transition-all font-heading"

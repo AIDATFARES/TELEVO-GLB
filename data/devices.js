@@ -18,7 +18,7 @@ export const supportedDevices = [
     osVersion: 'Fire OS 6, 7 & 8 (All 4K & HD models)',
     streamQuality: '4K UHD @ 60 FPS • Dolby Audio',
     shortDesc: 'The undisputed #1 streaming device for IPTV. Fast sideloading via the Downloader app in under 3 minutes.',
-    fullDesc: 'Amazon Fire TV Stick 4K Max, Fire TV Cube, and Lite models provide flawless hardware-accelerated playback for VixeoTV. Enjoy ultra-smooth 60FPS football, PPV events, and 4K cinema without stutter.',
+    fullDesc: 'Amazon Fire TV Stick 4K Max, Fire TV Cube, and Lite models provide flawless hardware-accelerated playback for Televo IPTV. Enjoy ultra-smooth 60FPS football, PPV events, and 4K cinema without stutter.',
     keyFeatures: [
       'Zero PC or jailbreaking required — install via official Downloader',
       'Hardware H.265/HEVC decoding for buffer-free 4K playback',
@@ -49,7 +49,7 @@ export const supportedDevices = [
     osVersion: 'Samsung Tizen OS (2018–2026 models)',
     streamQuality: '4K HDR10+ • Dolby Digital',
     shortDesc: 'Stream directly on your living room Samsung TV without purchasing external dongles or extra cables.',
-    fullDesc: 'Samsung Smart TVs running Tizen OS have verified IPTV players directly in the official Samsung App Store. Simply download your preferred player and upload your VixeoTV portal details.',
+    fullDesc: 'Samsung Smart TVs running Tizen OS have verified IPTV players directly in the official Samsung App Store. Simply download your preferred player and upload your Televo IPTV portal details.',
     keyFeatures: [
       'No HDMI sticks or external power cords cluttering your TV wall',
       'Uses your standard Samsung One Remote for channel zapping',
@@ -80,7 +80,7 @@ export const supportedDevices = [
     osVersion: 'LG webOS 4.0 to webOS 24 (OLED, QNED, NanoCell)',
     streamQuality: '4K Dolby Vision • Atmos',
     shortDesc: 'Download top rated IPTV players straight from the official LG Content Store using your Magic Remote.',
-    fullDesc: 'Experience breathtaking colors on LG OLED and QNED displays. VixeoTV streams sync seamlessly with webOS media players for lag-free 4K cinema and live international sports.',
+    fullDesc: 'Experience breathtaking colors on LG OLED and QNED displays. Televo IPTV streams sync seamlessly with webOS media players for lag-free 4K cinema and live international sports.',
     keyFeatures: [
       'Direct installation from LG Content Store in 3 clicks',
       'Full Magic Remote air-mouse pointer and scroll-wheel navigation',
@@ -203,7 +203,7 @@ export const supportedDevices = [
     osVersion: 'Infomir MAG 254/322/420/520/524, Formuler Z8/Z10/Z11 Pro Max',
     streamQuality: '4K UHD HDR • Hardware Decoded',
     shortDesc: 'Dedicated IPTV set-top hardware with classic channel numbers, infrared remote, and zero app loading times.',
-    fullDesc: 'For cord-cutters who desire a traditional cable box feel with physical channel number buttons and instant remote zapping. Simply provide your MAC address and connect to the VixeoTV portal.',
+    fullDesc: 'For cord-cutters who desire a traditional cable box feel with physical channel number buttons and instant remote zapping. Simply provide your MAC address and connect to the Televo IPTV portal.',
     keyFeatures: [
       'Instant TV power-on: boots directly into live TV channels',
       'Full physical numeric keypad channel navigation on classic remote',

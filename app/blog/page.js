@@ -7,8 +7,8 @@ import { blogPosts, blogCategories } from '@/data/blogPosts';
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — IPTV Blog & Streaming Guides | Tutorials & Reviews',
-  description: 'Expert IPTV tutorials, device setup walkthroughs, app comparisons, and buffering fixes. Learn how to optimize 4K streaming on Firestick, Smart TVs, and more.',
+  title: 'Televo IPTV Blog — Expert Streaming Guides, Player Tips & Tutorials',
+  description: 'Read the latest IPTV tutorials, app comparisons (TiviMate vs IPTV Smarters), buffering troubleshooting, and 4K sports streaming advice from Televo experts.',
   alternates: {
     canonical: `${siteConfig.domain}/blog`,
   },
@@ -39,7 +39,7 @@ export default function BlogIndexPage() {
   const blogCollectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'VixeoTV Streaming Blog & Setup Guides',
+    name: 'Televo IPTV Streaming Blog & Setup Guides',
     description: 'Expert IPTV tutorials, device setups, player configurations, and troubleshooting guides.',
     url: `${siteConfig.domain}/blog`,
   };
@@ -121,7 +121,7 @@ export default function BlogIndexPage() {
         title="Put These Guides into Action"
         subtitle={
           <>
-            Experience smooth, buffer-free IPTV with VixeoTV. <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe today</Link>, explore our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">device setup tutorials</Link>, and start streaming.
+            Experience smooth, buffer-free IPTV with Televo IPTV. <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe today</Link>, explore our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">device setup tutorials</Link>, and start streaming.
           </>
         }
       />

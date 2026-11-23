@@ -7,8 +7,8 @@ import { Zap, ShieldCheck, Cpu, Globe2, Radio, CheckCircle, ArrowRight } from 'l
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — Streaming Features & Technology | Anti-Freeze IPTV',
-  description: 'Discover VixeoTV advanced IPTV streaming technology: Anti-Freeze v2.0 load-balancing, 4K 60FPS video clarity, 7-day EPG schedules, and multi-device freedom.',
+  title: 'Televo IPTV Features — Anti-Freeze Technology, 4K 60FPS & 99.9% Uptime',
+  description: 'Discover why Televo IPTV is #1: Anti-Freeze v2.0 load-balancing, 4K HDR feeds, 7-day catchup EPG guide, ultra-fast servers, and multi-device streaming.',
   alternates: {
     canonical: `${siteConfig.domain}/features`,
   },
@@ -41,10 +41,10 @@ export default function FeaturesPage() {
       <JsonLd data={breadcrumbSchema} />
 
       <PageHeader
-        badge="VixeoTV IPTV Technology &amp; Infrastructure"
-        title="Advanced VixeoTV IPTV Features Built for"
+        badge="Televo IPTV Technology &amp; Infrastructure"
+        title="Advanced Televo IPTV Features Built for"
         titleAccent="Peak Performance"
-        description="Experience the difference of a premium IPTV service engineered on high-speed global CDN edge servers. From adaptive bitrate streaming to seamless TV guide integration, discover how VixeoTV IPTV delivers uninterrupted, buffer-free entertainment."
+        description="Experience the difference of a premium IPTV service engineered on high-speed global CDN edge servers. From adaptive bitrate streaming to seamless TV guide integration, discover how Televo IPTV delivers uninterrupted, buffer-free entertainment."
         breadcrumbs={breadcrumbs}
       />
 
@@ -58,16 +58,16 @@ export default function FeaturesPage() {
               IPTV Architecture &amp; Stability
             </span>
             <h2 className="text-3xl sm:text-4xl font-black font-heading text-white mt-1 mb-4">
-              Behind the VixeoTV Anti-Freeze v2.0 Architecture
+              Behind the Televo IPTV Anti-Freeze v2.0 Architecture
             </h2>
             <p className="text-sm sm:text-base text-brand-text-secondary">
-              Generic IPTV providers route thousands of viewers through single overloaded proxy servers. VixeoTV IPTV employs an intelligent multi-gateway topology designed to withstand peak broadcast traffic and maintain high-speed 60FPS streaming across our entire <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">channel lineup</Link>.
+              Generic IPTV providers route thousands of viewers through single overloaded proxy servers. Televo IPTV employs an intelligent multi-gateway topology designed to withstand peak broadcast traffic and maintain high-speed 60FPS streaming across our entire <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">channel lineup</Link>.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="rounded-2xl bg-brand-bg-secondary p-8 border border-white/5">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-5">
                 <Globe2 className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-heading text-white mb-2">Global IPTV CDN Edge Gateways</h3>
@@ -77,7 +77,7 @@ export default function FeaturesPage() {
             </div>
 
             <div className="rounded-2xl bg-brand-bg-secondary p-8 border border-white/5">
-              <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded-xl bg-brand-secondary/10 text-brand-secondary-light flex items-center justify-center mb-5">
                 <Radio className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-heading text-white mb-2">Redundant Live IPTV Feed Ingestion</h3>
@@ -100,10 +100,10 @@ export default function FeaturesPage() {
       </section>
 
       <CTASection
-        title="Experience High-Performance VixeoTV IPTV Today"
+        title="Experience High-Performance Televo IPTV Today"
         subtitle={
           <>
-            Test the speed and reliability of VixeoTV IPTV on your favorite <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">streaming device</Link>. Zero contracts, instant activation on all <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV plans</Link>, and 24/7 WhatsApp assistance.
+            Test the speed and reliability of Televo IPTV on your favorite <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">streaming device</Link>. Zero contracts, instant activation on all <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV plans</Link>, and 24/7 WhatsApp assistance.
           </>
         }
       />

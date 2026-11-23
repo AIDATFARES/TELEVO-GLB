@@ -11,13 +11,13 @@ export const faqCategories = [
 export const faqs = [
   {
     category: 'General',
-    question: 'What is VixeoTV and how does it work?',
-    answer: 'VixeoTV is a premium, high-definition IPTV streaming service that delivers [live television channels](/channels), global sporting events, and an extensive 4K video-on-demand (VOD) catalog straight to your internet-connected devices. Instead of traditional satellite dishes or coaxial cable boxes, VixeoTV streams content over your existing broadband connection via secure M3U playlists or [Xtream Codes API](/setup).'
+    question: 'What is Televo IPTV and how does it work?',
+    answer: 'Televo IPTV is a premium, high-definition IPTV streaming service that delivers [live television channels](/channels), global sporting events, and an extensive 4K video-on-demand (VOD) catalog straight to your internet-connected devices. Instead of traditional satellite dishes or coaxial cable boxes, Televo IPTV streams content over your existing broadband connection via secure M3U playlists or [Xtream Codes API](/setup).'
   },
   {
     category: 'General',
-    question: 'Can I use VixeoTV IPTV anywhere in the world?',
-    answer: 'Yes! VixeoTV IPTV works worldwide without geo-blocks or regional limitations. As long as you have an active [IPTV subscription](/pricing) and broadband connection, you can stream your favorite sports and shows whether you are at home, traveling abroad, or staying in a hotel.'
+    question: 'Can I use Televo IPTV anywhere in the world?',
+    answer: 'Yes! Televo IPTV works worldwide without geo-blocks or regional limitations. As long as you have an active [IPTV subscription](/pricing) and broadband connection, you can stream your favorite sports and shows whether you are at home, traveling abroad, or staying in a hotel.'
   },
   {
     category: 'Subscription',
@@ -26,8 +26,8 @@ export const faqs = [
   },
   {
     category: 'Subscription',
-    question: 'Do VixeoTV IPTV subscriptions auto-renew or bill unexpectedly?',
-    answer: 'No. At VixeoTV we value transparent customer trust. All our [pricing plans](/pricing) are non-recurring without your explicit consent. When your subscription period nears expiration, our system will notify you with renewal options, and you decide if and when to renew.'
+    question: 'Do Televo IPTV subscriptions auto-renew or bill unexpectedly?',
+    answer: 'No. At Televo IPTV we value transparent customer trust. All our [pricing plans](/pricing) are non-recurring without your explicit consent. When your subscription period nears expiration, our system will notify you with renewal options, and you decide if and when to renew.'
   },
   {
     category: 'Subscription',
@@ -46,13 +46,13 @@ export const faqs = [
   },
   {
     category: 'Devices',
-    question: 'What devices are compatible with VixeoTV IPTV?',
-    answer: 'VixeoTV IPTV is universally compatible across modern streaming devices. Explore our complete [supported devices directory](/devices) covering Amazon Fire TV Sticks & Cubes, Android TV, Apple TV 4K, Smart TVs, Windows PC, macOS laptops, and MAG set-top boxes.'
+    question: 'What devices are compatible with Televo IPTV?',
+    answer: 'Televo IPTV is universally compatible across modern streaming devices. Explore our complete [supported devices directory](/devices) covering Amazon Fire TV Sticks & Cubes, Android TV, Apple TV 4K, Smart TVs, Windows PC, macOS laptops, and MAG set-top boxes.'
   },
   {
     category: 'Devices',
     question: 'Can I stream on multiple devices at the same time?',
-    answer: 'Yes! While our baseline plans provide 1 active connection, we offer multi-device packages supporting up to 3 simultaneous devices on our [pricing page](/pricing). You can install VixeoTV IPTV across as many personal devices as you like, and stream up to your purchased concurrent connection limit.'
+    answer: 'Yes! While our baseline plans provide 1 active connection, we offer multi-device packages supporting up to 3 simultaneous devices on our [pricing page](/pricing). You can install Televo IPTV across as many personal devices as you like, and stream up to your purchased concurrent connection limit.'
   },
   {
     category: 'Streaming',
@@ -61,7 +61,7 @@ export const faqs = [
   },
   {
     category: 'Streaming',
-    question: 'Does VixeoTV IPTV include an Electronic Program Guide (EPG)?',
+    question: 'Does Televo IPTV include an Electronic Program Guide (EPG)?',
     answer: 'Yes, full interactive Electronic Program Guide (EPG) data is included across our entire [channel lineup](/channels). When logging in via Xtream Codes API, your player will automatically download and refresh the 7-day TV schedule for sports, news, and entertainment channels.'
   },
   {
@@ -71,7 +71,7 @@ export const faqs = [
   },
   {
     category: 'Support',
-    question: 'How do I contact VixeoTV customer support?',
+    question: 'How do I contact Televo IPTV customer support?',
     answer: 'You can contact our dedicated support team directly via WhatsApp or through our website [contact page](/contact). Our team is active 24/7 at our [support center](/support) to resolve setup questions, account renewals, and technical inquiries.'
   },
   {

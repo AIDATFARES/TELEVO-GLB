@@ -8,8 +8,8 @@ import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — Supported Devices | Firestick, Smart TVs, iOS & PC',
-  description: 'Stream VixeoTV IPTV on Amazon Firestick, Android TV, Apple TV, Samsung & LG Smart TVs, PC, and MAG boxes. Easy 5-minute setup on any screen in your home.',
+  title: 'Supported Devices — Stream Televo IPTV on Firestick, Smart TV, iOS & PC',
+  description: 'Televo IPTV works seamlessly on Amazon Fire TV, Android boxes, Apple TV, iPhone, Samsung, LG, MAG, and Windows. Easy 5-minute setup on any device.',
   alternates: {
     canonical: `${siteConfig.domain}/devices`,
   },
@@ -43,9 +43,9 @@ export default function DevicesPage() {
 
       <PageHeader
         badge="Universal IPTV Multi-Device Support"
-        title="Watch VixeoTV IPTV on Every Screen in"
+        title="Watch Televo IPTV on Every Screen in"
         titleAccent="Your Home"
-        description="Whether you are watching the championship match on your living room 4K Smart TV or streaming a series on your mobile phone, VixeoTV IPTV provides native, high-performance compatibility with all modern streaming devices."
+        description="Whether you are watching the championship match on your living room 4K Smart TV or streaming a series on your mobile phone, Televo IPTV provides native, high-performance compatibility with all modern streaming devices."
         breadcrumbs={breadcrumbs}
       />
 
@@ -59,7 +59,7 @@ export default function DevicesPage() {
               Verified IPTV Installation Guides
             </span>
             <h2 className="text-3xl sm:text-4xl font-black font-heading text-white mt-1 mb-3">
-              Ready to Install VixeoTV IPTV on Your Device?
+              Ready to Install Televo IPTV on Your Device?
             </h2>
             <p className="text-sm text-brand-text-secondary">
               Follow our concise, verified <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV installation tutorials</Link> with tested media player recommendations for each platform, or view our <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription plans</Link> to get your activation credentials:
@@ -71,7 +71,7 @@ export default function DevicesPage() {
       </section>
 
       <CTASection
-        title="Start Streaming With VixeoTV IPTV Today"
+        title="Start Streaming With Televo IPTV Today"
         subtitle={
           <>
             <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe in seconds</Link>, receive your credentials immediately, and follow our easy visual <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">setup guides</Link> to watch on your favorite screen.

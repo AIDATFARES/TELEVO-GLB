@@ -7,8 +7,8 @@ import { Trophy, Film, Globe, CheckCircle2, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata = {
-  title: 'VixeoTV — Live Channels & 4K VOD Lineup | Global Sports & TV',
-  description: 'Browse the complete VixeoTV IPTV channel lineup. Watch live global sports, premier US, UK, European & Arabic networks, and thousands of 4K VOD movies with EPG.',
+  title: 'Televo IPTV Channel Lineup — 25,000+ Live Worldwide Channels & 4K VOD',
+  description: 'Explore Televo IPTV complete 2026 channel list: Live football, PPV events, premier cinema, news, and kids entertainment in crisp 4K Ultra HD and 60FPS.',
   alternates: {
     canonical: `${siteConfig.domain}/channels`,
   },
@@ -42,9 +42,9 @@ export default function ChannelsPage() {
 
       <PageHeader
         badge="Global IPTV Channels &amp; On-Demand Library"
-        title="Explore the Complete VixeoTV IPTV Channel Lineup &amp;"
+        title="Explore the Complete Televo IPTV Channel Lineup &amp;"
         titleAccent="4K VOD Library"
-        description="Stream major international sports events, news, blockbuster movies, and regional television networks in crystal-clear Full HD and 4K quality with dynamic EPG guides on VixeoTV IPTV."
+        description="Stream major international sports events, news, blockbuster movies, and regional television networks in crystal-clear Full HD and 4K quality with dynamic EPG guides on Televo IPTV."
         breadcrumbs={breadcrumbs}
       />
 
@@ -69,7 +69,7 @@ export default function ChannelsPage() {
               <div>
                 <h4 className="text-sm font-bold text-white font-heading">Multi-Language Audio &amp; Subtitles</h4>
                 <p className="text-xs text-brand-text-muted mt-1 leading-relaxed">
-                  Easily switch between original commentary and multi-language audio or subtitle tracks on supported VixeoTV channels and <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">VOD streaming titles</Link>.
+                  Easily switch between original commentary and multi-language audio or subtitle tracks on supported Televo IPTV channels and <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">VOD streaming titles</Link>.
                 </p>
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function ChannelsPage() {
       </section>
 
       <CTASection
-        title="Get Full Access to the VixeoTV IPTV Lineup"
+        title="Get Full Access to the Televo IPTV Lineup"
         subtitle={
           <>
             Select your preferred <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription duration</Link> and start enjoying high-definition live channels and 4K cinema across all your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">connected devices</Link>.

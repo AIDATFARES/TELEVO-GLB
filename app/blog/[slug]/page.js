@@ -18,18 +18,18 @@ export async function generateMetadata({ params }) {
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
-    return { title: 'VixeoTV — Article Not Found' };
+    return { title: 'Televo IPTV — Article Not Found' };
   }
 
   return {
-    title: post.metaTitle || `VixeoTV — ${post.title}`,
+    title: post.metaTitle || `Televo IPTV — ${post.title}`,
     description: post.metaDescription || post.excerpt,
     keywords: post.keywords,
     alternates: {
       canonical: `${siteConfig.domain}/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.metaTitle || `VixeoTV — ${post.title}`,
+      title: post.metaTitle || `Televo IPTV — ${post.title}`,
       description: post.metaDescription || post.excerpt,
       type: 'article',
       publishedTime: post.date,
@@ -307,6 +307,19 @@ export default async function BlogPostPage({ params }) {
                   return <hr key={index} className="border-white/10 my-8" />;
                 }
 
+                // Code / Diagram Preformatted Block
+                if (text.startsWith('```')) {
+                  const cleanCode = text.replace(/^```[a-z]*\r?\n?/, '').replace(/\r?\n?```$/, '');
+                  return (
+                    <pre
+                      key={index}
+                      className="my-6 p-4 sm:p-5 rounded-2xl bg-black/60 border border-white/10 font-mono text-xs sm:text-sm text-brand-primary/90 overflow-x-auto leading-relaxed shadow-inner"
+                    >
+                      <code>{cleanCode}</code>
+                    </pre>
+                  );
+                }
+
                 // Blockquote / Tip Callout
                 if (text.startsWith('> ')) {
                   const quoteContent = text.replace(/^>\s*/, '');
@@ -445,7 +458,7 @@ export default async function BlogPostPage({ params }) {
         title="Ready to Put These Guides into Practice?"
         subtitle={
           <>
-            <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe to VixeoTV today</Link>, get instant credentials, and enjoy 4K Ultra HD <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live TV and sports</Link> across all your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">devices</Link>.
+            <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">Subscribe to Televo IPTV today</Link>, get instant credentials, and enjoy 4K Ultra HD <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">live TV and sports</Link> across all your <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">devices</Link>.
           </>
         }
       />
