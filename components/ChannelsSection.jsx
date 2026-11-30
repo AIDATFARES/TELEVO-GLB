@@ -11,6 +11,8 @@ import { playerScreenshots, playerCategories, channelStats } from '@/data/channe
 import { siteConfig } from '@/data/siteConfig';
 
 export default function ChannelsSection({ hideHeader = false }) {
+  // Under a page hero (hideHeader) these cards are the first level below the H1.
+  const SubHeading = hideHeader ? 'h2' : 'h3';
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
@@ -215,9 +217,9 @@ export default function ChannelsSection({ hideHeader = false }) {
                 {/* Card Info Details */}
                 <div className="p-4 bg-brand-bg-secondary/90 flex flex-col justify-between flex-1">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold font-heading text-white group-hover:text-brand-primary transition-colors line-clamp-1">
+                    <SubHeading className="text-sm sm:text-base font-bold font-heading text-white group-hover:text-brand-primary transition-colors line-clamp-1">
                       {item.title}
-                    </h3>
+                    </SubHeading>
                     <p className="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
@@ -242,9 +244,9 @@ export default function ChannelsSection({ hideHeader = false }) {
         {/* 5. Bottom Action Strip */}
         <div className="mt-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-brand-bg-secondary via-brand-surface to-brand-bg-secondary border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
+            <SubHeading className="text-lg sm:text-xl font-bold font-heading text-white">
               Ready to watch these live channels &amp; 4K movies on your own screen?
-            </h3>
+            </SubHeading>
             <p className="text-xs sm:text-sm text-brand-text-secondary mt-1">
               Compatible with Amazon Firestick, Android TV, Smart TVs, and Apple TV (see our <Link href="/devices" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">supported devices</Link> and step-by-step <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV setup guides</Link>). Instant activation in 2-5 minutes.
             </p>
@@ -289,9 +291,9 @@ export default function ChannelsSection({ hideHeader = false }) {
             <div className="bg-black/90 px-4 sm:px-6 py-3 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <h3 className="text-sm sm:text-base font-bold text-white truncate font-heading">
+                <SubHeading className="text-sm sm:text-base font-bold text-white truncate font-heading">
                   {activeModalItem.title}
-                </h3>
+                </SubHeading>
                 <span className="hidden sm:inline-block px-2.5 py-0.5 rounded text-[10px] font-bold bg-brand-primary/20 text-brand-primary">
                   {activeModalItem.badge}
                 </span>

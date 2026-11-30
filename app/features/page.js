@@ -4,41 +4,18 @@ import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { Zap, ShieldCheck, Cpu, Globe2, Radio, CheckCircle, ArrowRight } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Features — Anti-Freeze Technology, 4K 60FPS & 99.9% Uptime',
-  description: 'Discover why Televo IPTV is #1: Anti-Freeze v2.0 load-balancing, 4K HDR feeds, 7-day catchup EPG guide, ultra-fast servers, and multi-device streaming.',
-  alternates: {
-    canonical: `${siteConfig.domain}/features`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/features'], path: '/features' });
 
 export default function FeaturesPage() {
   const breadcrumbs = [{ label: 'Features', href: '/features' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Features',
-        item: `${siteConfig.domain}/features`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/features', name: pageSeo['/features'].title, description: pageSeo['/features'].description }), breadcrumbLd([{ name: 'Features', path: '/features' }]))} />
 
       <PageHeader
         badge="Televo IPTV Technology &amp; Infrastructure"

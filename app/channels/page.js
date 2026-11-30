@@ -4,41 +4,18 @@ import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { Trophy, Film, Globe, CheckCircle2, ArrowRight } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Channel Lineup — 25,000+ Live Worldwide Channels & 4K VOD',
-  description: 'Explore Televo IPTV complete 2026 channel list: Live football, PPV events, premier cinema, news, and kids entertainment in crisp 4K Ultra HD and 60FPS.',
-  alternates: {
-    canonical: `${siteConfig.domain}/channels`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/channels'], path: '/channels' });
 
 export default function ChannelsPage() {
   const breadcrumbs = [{ label: 'Channels', href: '/channels' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Channels',
-        item: `${siteConfig.domain}/channels`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/channels', name: pageSeo['/channels'].title, description: pageSeo['/channels'].description }), breadcrumbLd([{ name: 'Channels', path: '/channels' }]))} />
 
       <PageHeader
         badge="Global IPTV Channels &amp; On-Demand Library"
@@ -57,7 +34,7 @@ export default function ChannelsPage() {
             <div className="p-6 rounded-2xl bg-brand-bg border border-white/5 flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-sm font-bold text-white font-heading">60 FPS Live Sports IPTV Streams</h4>
+                <h3 className="text-sm font-bold text-white font-heading">60 FPS Live Sports IPTV Streams</h3>
                 <p className="text-xs text-brand-text-muted mt-1 leading-relaxed">
                   Enjoy smooth action and high refresh rates on major football, motorsport, tennis, and basketball feeds without jitter on any <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription plan</Link>.
                 </p>
@@ -67,7 +44,7 @@ export default function ChannelsPage() {
             <div className="p-6 rounded-2xl bg-brand-bg border border-white/5 flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-sm font-bold text-white font-heading">Multi-Language Audio &amp; Subtitles</h4>
+                <h3 className="text-sm font-bold text-white font-heading">Multi-Language Audio &amp; Subtitles</h3>
                 <p className="text-xs text-brand-text-muted mt-1 leading-relaxed">
                   Easily switch between original commentary and multi-language audio or subtitle tracks on supported Televo IPTV channels and <Link href="/features" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">VOD streaming titles</Link>.
                 </p>
@@ -77,7 +54,7 @@ export default function ChannelsPage() {
             <div className="p-6 rounded-2xl bg-brand-bg border border-white/5 flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-sm font-bold text-white font-heading">Automatic IPTV EPG Synchronization</h4>
+                <h3 className="text-sm font-bold text-white font-heading">Automatic IPTV EPG Synchronization</h3>
                 <p className="text-xs text-brand-text-muted mt-1 leading-relaxed">
                   Interactive 7-day electronic program guide schedules update automatically every 24 hours via Xtream Codes API and M3U links. Learn how to configure your player in our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">setup guides</Link>.
                 </p>

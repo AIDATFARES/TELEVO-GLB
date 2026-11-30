@@ -13,67 +13,17 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import { faqs } from '@/data/faq';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV — Best 4K IPTV Subscription | Buffer-Free Live TV & Sports',
-  description: 'Stream 25,000+ live channels & 60,000+ 4K VOD with Televo IPTV. Enjoy anti-freeze technology, 60FPS live sports, instant activation on Firestick, Smart TVs & iOS.',
-  alternates: {
-    canonical: siteConfig.domain,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/'], path: '/' });
 
 export default function HomePage() {
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Televo IPTV Premium Streaming Service',
-    serviceType: 'IPTV Streaming',
-    provider: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      url: siteConfig.domain,
-    },
-    description: siteConfig.description,
-    areaServed: 'Worldwide',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Televo IPTV Subscription Plans',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          name: '3 Months Plan',
-          price: '35.00',
-          priceCurrency: 'USD',
-          url: `${siteConfig.domain}/pricing`,
-        },
-        {
-          '@type': 'Offer',
-          name: '12 Months Plan',
-          price: '69.99',
-          priceCurrency: 'USD',
-          url: `${siteConfig.domain}/pricing`,
-        },
-      ],
-    },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.slice(0, 6).map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
 
   return (
     <>
-      <JsonLd data={serviceSchema} />
-      <JsonLd data={faqSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/', name: pageSeo['/'].title, description: pageSeo['/'].description }), serviceLd(), faqLd(faqs.slice(0, 6)))} />
 
       {/* 1. Hero Section */}
       <Hero />

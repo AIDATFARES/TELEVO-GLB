@@ -2,15 +2,11 @@ import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { legalPolicies } from '@/data/legalContent';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { legalSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: legalPolicies.terms.metaTitle,
-  description: legalPolicies.terms.metaDescription,
-  alternates: {
-    canonical: `${siteConfig.domain}/legal/terms`,
-  },
-};
+export const metadata = buildMetadata({ ...legalSeo.terms, path: '/legal/terms' });
 
 function renderPolicyContent(text) {
   if (!text) return null;
@@ -50,18 +46,9 @@ export default function TermsPage() {
     { label: 'Terms of Service', href: '/legal/terms' },
   ];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
-      { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: `${siteConfig.domain}/legal/terms` },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/legal/terms', name: legalSeo.terms.title, description: legalSeo.terms.description }), breadcrumbLd([{ name: 'Terms of Service', path: '/legal/terms' }]))} />
 
       <PageHeader
         badge="Legal &amp; Compliance"

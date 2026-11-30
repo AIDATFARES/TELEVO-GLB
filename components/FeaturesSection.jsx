@@ -46,6 +46,8 @@ function renderFeatureDescription(item) {
 }
 
 export default function FeaturesSection({ showComparison = true, hideHeader = false }) {
+  // Under a page hero (hideHeader) these cards are the first level below the H1.
+  const SubHeading = hideHeader ? 'h2' : 'h3';
   return (
     <section className="py-20 md:py-28 bg-brand-bg-secondary relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
@@ -83,9 +85,9 @@ export default function FeaturesSection({ showComparison = true, hideHeader = fa
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold font-heading text-white mb-2 group-hover:text-brand-primary transition-colors">
+                  <SubHeading className="text-lg font-bold font-heading text-white mb-2 group-hover:text-brand-primary transition-colors">
                     {item.title}
-                  </h3>
+                  </SubHeading>
 
                   <p className="text-xs sm:text-sm text-brand-text-secondary leading-relaxed mb-4">
                     {renderFeatureDescription(item)}
@@ -107,9 +109,9 @@ export default function FeaturesSection({ showComparison = true, hideHeader = fa
               <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-heading">
                 Side-by-Side Comparison
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-heading mt-1">
+              <SubHeading className="text-2xl sm:text-3xl font-extrabold text-white font-heading mt-1">
                 How Televo IPTV Compares to Cable and Generic IPTV Providers
-              </h3>
+              </SubHeading>
             </div>
 
             <div className="overflow-x-auto">
@@ -141,7 +143,7 @@ export default function FeaturesSection({ showComparison = true, hideHeader = fa
 
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div>
-                <h3 className="text-sm font-bold text-white">Ready to upgrade your home entertainment with Televo IPTV?</h3>
+                <SubHeading className="text-sm font-bold text-white">Ready to upgrade your home entertainment with Televo IPTV?</SubHeading>
                 <p className="text-xs text-slate-300">Experience buffer-free 4K streaming with <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-white/20">instant activation</Link> and 24/7 dedicated <Link href="/support" className="text-brand-primary hover:underline">WhatsApp support</Link>.</p>
               </div>
               <Link

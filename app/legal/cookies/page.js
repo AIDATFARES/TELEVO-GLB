@@ -2,15 +2,11 @@ import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { legalPolicies } from '@/data/legalContent';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { legalSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: legalPolicies.cookies.metaTitle,
-  description: legalPolicies.cookies.metaDescription,
-  alternates: {
-    canonical: `${siteConfig.domain}/legal/cookies`,
-  },
-};
+export const metadata = buildMetadata({ ...legalSeo.cookies, path: '/legal/cookies' });
 
 function renderPolicyContent(text) {
   if (!text) return null;
@@ -50,18 +46,9 @@ export default function CookiesPage() {
     { label: 'Cookie Policy', href: '/legal/cookies' },
   ];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
-      { '@type': 'ListItem', position: 2, name: 'Cookie Policy', item: `${siteConfig.domain}/legal/cookies` },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/legal/cookies', name: legalSeo.cookies.title, description: legalSeo.cookies.description }), breadcrumbLd([{ name: 'Cookie Policy', path: '/legal/cookies' }]))} />
 
       <PageHeader
         badge="Legal &amp; Preferences"

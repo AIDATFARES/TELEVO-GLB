@@ -5,55 +5,43 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import JsonLd from '@/components/JsonLd';
 import { siteConfig } from '@/data/siteConfig';
+import { pageSeo } from '@/data/seo';
+import { graph, organizationLd, websiteLd } from '@/lib/jsonld';
 
 export const metadata = {
   metadataBase: new URL(siteConfig.domain),
   title: {
-    default: 'Televo IPTV — Best 4K IPTV Subscription | Buffer-Free Live TV & Sports',
+    default: pageSeo['/'].title,
     template: '%s',
   },
-  description: siteConfig.description,
+  description: pageSeo['/'].description,
   keywords: siteConfig.keywords,
-  authors: [{ name: 'Televo IPTV Technical Team', url: siteConfig.domain }],
-  creator: 'Televo IPTV',
-  publisher: 'Televo IPTV',
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: `${siteConfig.domain}/` }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: siteConfig.domain,
-  },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: siteConfig.domain,
-    siteName: 'Televo IPTV',
-    title: 'Televo IPTV — Best 4K IPTV Subscription | Buffer-Free Live TV & Sports',
-    description: siteConfig.description,
+    locale: siteConfig.ogLocale,
+    siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.domain}/og-image.jpg`,
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Televo IPTV - Premium 4K Ultra HD IPTV Service',
+        alt: 'Televo IPTV – premium 4K IPTV with 50,000+ live channels for the USA, Canada and Europe',
         type: 'image/jpeg',
-      },
-      {
-        url: `${siteConfig.domain}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Televo IPTV - Premium 4K Ultra HD IPTV Service',
-        type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Televo IPTV — Best 4K IPTV Subscription | Buffer-Free Live TV & Sports',
-    description: siteConfig.description,
-    images: [`${siteConfig.domain}/og-image.jpg`],
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -67,59 +55,39 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/logo-icon.svg', type: 'image/svg+xml' }
-    ],
-    apple: [
-      { url: '/logo-icon.svg' }
-    ],
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/logo-icon.png', type: 'image/png', sizes: '512x512' }],
+    apple: [{ url: '/logo-icon.png', sizes: '512x512' }],
   },
+  ...verificationMeta(),
+};
+
+/** Only emit verification tags that have a real code in data/siteConfig.js. */
+function verificationMeta() {
+  const { google, bing, yandex } = siteConfig.verification || {};
+  if (!google && !bing && !yandex) return {};
+  return {
+    verification: {
+      ...(google ? { google } : {}),
+      ...(yandex ? { yandex } : {}),
+      ...(bing ? { other: { 'msvalidate.01': bing } } : {}),
+    },
+  };
+}
+
+export const viewport = {
+  themeColor: siteConfig.themeColor,
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }) {
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: siteConfig.name,
-    legalName: siteConfig.name,
-    url: siteConfig.domain,
-    logo: `${siteConfig.domain}/logo.svg`,
-    description: siteConfig.description,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Customer Support',
-      email: siteConfig.email,
-      availableLanguage: ['English', 'Spanish'],
-    },
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: siteConfig.name,
-    url: siteConfig.domain,
-    description: siteConfig.description,
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.domain}/logo.svg`,
-      },
-    },
-  };
-
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://translate.googleapis.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://translate.googleapis.com" />
         <link rel="preconnect" href="https://translate-pa.googleapis.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://translate-pa.googleapis.com" />
-        <JsonLd data={organizationSchema} />
-        <JsonLd data={websiteSchema} />
+        <JsonLd data={graph(organizationLd(), websiteLd())} />
       </head>
       <body className="bg-brand-bg text-brand-text min-h-screen flex flex-col antialiased selection:bg-brand-primary selection:text-brand-bg">
         <Header />

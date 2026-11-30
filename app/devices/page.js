@@ -5,41 +5,18 @@ import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Supported Devices — Stream Televo IPTV on Firestick, Smart TV, iOS & PC',
-  description: 'Televo IPTV works seamlessly on Amazon Fire TV, Android boxes, Apple TV, iPhone, Samsung, LG, MAG, and Windows. Easy 5-minute setup on any device.',
-  alternates: {
-    canonical: `${siteConfig.domain}/devices`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/devices'], path: '/devices' });
 
 export default function DevicesPage() {
   const breadcrumbs = [{ label: 'Devices', href: '/devices' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Devices',
-        item: `${siteConfig.domain}/devices`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/devices', name: pageSeo['/devices'].title, description: pageSeo['/devices'].description }), breadcrumbLd([{ name: 'Devices', path: '/devices' }]))} />
 
       <PageHeader
         badge="Universal IPTV Multi-Device Support"

@@ -22,6 +22,8 @@ const iconMap = {
 };
 
 export default function DevicesSection({ hideHeader = false, showProtocolsAndHelp = true }) {
+  // Under a page hero (hideHeader) these cards are the first level below the H1.
+  const SubHeading = hideHeader ? 'h2' : 'h3';
   const [selectedDeviceId, setSelectedDeviceId] = useState('firestick');
   
   const activeDevice = supportedDevices.find((d) => d.id === selectedDeviceId) || supportedDevices[0];
@@ -195,9 +197,9 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-black font-heading text-white mb-3">
+                  <SubHeading className="text-2xl sm:text-3xl font-black font-heading text-white mb-3">
                     {activeDevice.name}
-                  </h3>
+                  </SubHeading>
 
                   <p className="text-sm text-brand-text-secondary leading-relaxed mb-5">
                     {activeDevice.fullDesc}
@@ -292,9 +294,9 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
               <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-heading">
                 Comprehensive Lineup
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black font-heading text-white mt-1">
+              <SubHeading className="text-2xl sm:text-3xl font-black font-heading text-white mt-1">
                 Explore All Supported Hardware
-              </h3>
+              </SubHeading>
             </div>
             <Link
               href="/setup"
@@ -341,9 +343,9 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                       </div>
                     </div>
 
-                    <h3 className="text-xl font-bold font-heading text-white mb-2 group-hover:text-brand-primary transition-colors">
+                    <SubHeading className="text-xl font-bold font-heading text-white mb-2 group-hover:text-brand-primary transition-colors">
                       {device.name}
-                    </h3>
+                    </SubHeading>
 
                     <p className="text-xs text-brand-text-secondary leading-relaxed mb-5">
                       {device.shortDesc}
@@ -403,9 +405,9 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                   <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-heading">
                     Universal Protocol Support
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold font-heading text-white mt-1 mb-2">
+                  <SubHeading className="text-lg sm:text-xl font-bold font-heading text-white mt-1 mb-2">
                     Already Have a Preferred Player Installed?
-                  </h3>
+                  </SubHeading>
                   <p className="text-xs sm:text-sm text-brand-text-secondary leading-relaxed">
                     Televo IPTV is fully open and compatible with any IPTV app in the world. Connect in seconds via Xtream Codes API, standard M3U/M3U8 URLs, or MAG Stalker portals — check out our <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">configuration guides</Link> or view our <Link href="/channels" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">channel list</Link>.
                   </p>
@@ -433,9 +435,9 @@ export default function DevicesSection({ hideHeader = false, showProtocolsAndHel
                   <MessageCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white font-heading">
+                  <SubHeading className="text-base sm:text-lg font-bold text-white font-heading">
                     Can&apos;t find your device or need personal help?
-                  </h3>
+                  </SubHeading>
                   <p className="text-xs sm:text-sm text-brand-text-secondary mt-0.5">
                     Our technical <Link href="/support" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">support engineers</Link> are available 24/7 on WhatsApp to guide you step-by-step through installation or check our <Link href="/faq" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">frequently asked questions</Link>.
                   </p>

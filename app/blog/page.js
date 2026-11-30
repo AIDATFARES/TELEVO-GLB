@@ -4,50 +4,18 @@ import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
 import { blogPosts, blogCategories } from '@/data/blogPosts';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Blog — Expert Streaming Guides, Player Tips & Tutorials',
-  description: 'Read the latest IPTV tutorials, app comparisons (TiviMate vs IPTV Smarters), buffering troubleshooting, and 4K sports streaming advice from Televo experts.',
-  alternates: {
-    canonical: `${siteConfig.domain}/blog`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/blog'], path: '/blog' });
 
 export default function BlogIndexPage() {
   const breadcrumbs = [{ label: 'Blog', href: '/blog' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Blog',
-        item: `${siteConfig.domain}/blog`,
-      },
-    ],
-  };
-
-  const blogCollectionSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Televo IPTV Streaming Blog & Setup Guides',
-    description: 'Expert IPTV tutorials, device setups, player configurations, and troubleshooting guides.',
-    url: `${siteConfig.domain}/blog`,
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={blogCollectionSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/blog', name: pageSeo['/blog'].title, description: pageSeo['/blog'].description, type: 'CollectionPage' }), breadcrumbLd([{ name: 'Blog', path: '/blog' }]))} />
 
       <PageHeader
         badge="Guides &amp; Technical Insights"

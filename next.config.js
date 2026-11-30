@@ -12,6 +12,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Old reseller URL
+      { source: '/sellers', destination: '/reseller', permanent: true },
       // Article 1: Firestick Setup Guide Redirects
       {
         source: '/blog/how-to-setup-iptv-firestick-complete-guide',

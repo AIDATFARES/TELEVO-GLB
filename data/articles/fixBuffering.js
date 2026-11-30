@@ -6,6 +6,7 @@ export const fixBufferingArticle = {
   excerpt: 'A definitive, engineering-grade troubleshooting manual providing 12 proven solutions to eliminate IPTV buffering, stream freezing, audio desync, and stuttering across all streaming devices.',
   category: 'Troubleshooting',
   date: '2026-03-08',
+  updated: '2026-11-30',
   readTime: '22 min read',
   author: 'Televo IPTV Streaming Team',
   keywords: [
@@ -417,6 +418,6 @@ If you have applied these twelve technical solutions and still experience buffer
 
 Buffering is not an inevitable reality of cord-cutting; it is a solvable technical problem. By understanding how live digital video travels into your home, optimizing your wireless spectrum, activating hardware acceleration, and calibrating your player buffers, you can eliminate playback stutter permanently.
 
-When paired with [Televo IPTV's](https://www.televoiptv.net) enterprise-grade Anti-Freeze v2.0 infrastructure, over 25,000 live international channels and 60,000+ 4K on-demand titles render with the responsiveness, stability, and crystal-clear fidelity of a direct satellite broadcast.
+When paired with [Televo IPTV's](https://www.televoiptv.net) enterprise-grade Anti-Freeze v2.0 infrastructure, over 50,000 live international channels and 200,000+ on-demand movies and series render with the responsiveness, stability, and crystal-clear fidelity of a direct satellite broadcast.
 `
 };

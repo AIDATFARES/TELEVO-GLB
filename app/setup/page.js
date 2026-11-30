@@ -6,40 +6,18 @@ import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { CheckCircle2, MessageCircle, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Setup Guides — Quick 5-Minute Installation Tutorials',
-  description: 'Step-by-step guides to install Televo IPTV on Firestick, Android TV, Smart TVs, iOS, and PC. Download IPTV Smarters, TiviMate, or enter M3U credentials fast.',
-  alternates: {
-    canonical: `${siteConfig.domain}/setup`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/setup'], path: '/setup' });
 
 export default function SetupHubPage() {
   const breadcrumbs = [{ label: 'Setup Guide', href: '/setup' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Setup Guide',
-        item: `${siteConfig.domain}/setup`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/setup', name: pageSeo['/setup'].title, description: pageSeo['/setup'].description }), breadcrumbLd([{ name: 'Setup Guides', path: '/setup' }]))} />
 
       <PageHeader
         badge="Televo IPTV Setup &amp; Installation Center"

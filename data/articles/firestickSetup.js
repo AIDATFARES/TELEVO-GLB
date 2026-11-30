@@ -6,6 +6,7 @@ export const firestickSetupArticle = {
   excerpt: 'A comprehensive, beginner-friendly masterclass covering sideloading, Downloader configuration, Xtream Codes API connection, EPG synchronization, and advanced buffer tuning for Amazon Fire TV Stick in 2026.',
   category: 'Setup Guides',
   date: '2026-03-15',
+  updated: '2026-11-30',
   readTime: '24 min read',
   author: 'Televo IPTV Streaming Team',
   keywords: [
@@ -459,7 +460,7 @@ Our technical support specialists are available around the clock. You can reach 
 
 ## Conclusion: Transform Your Firestick with Televo IPTV
 
-The Amazon Fire TV Stick is an extraordinary piece of streaming hardware when paired with an enterprise-grade IPTV service. By following this installation manual, you have unlocked the full power of Fire OS, installed an elite media player, and connected your television to over 25,000 live international networks and thousands of 4K on-demand titles through [Televo IPTV](https://www.televoiptv.net).
+The Amazon Fire TV Stick is an extraordinary piece of streaming hardware when paired with an enterprise-grade IPTV service. By following this installation manual, you have unlocked the full power of Fire OS, installed an elite media player, and connected your television to over 50,000 live international networks and thousands of 4K on-demand titles through [Televo IPTV](https://www.televoiptv.net).
 
 Enjoy smooth, high-frame-rate sports, pristine cinematic blockbusters, and an interactive TV guide tailored to your household. If you ever require additional setup guidance, exploring other platforms like our [Android TV guide](/setup/android-tv) or [Apple TV tutorial](/setup/apple-tv), our knowledge base and live technical support agents are always at your service.
 `

@@ -3,41 +3,18 @@ import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { ShieldCheck, HeartHandshake, Zap, Globe, Tv, MessageCircle, ArrowRight } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'About Televo IPTV — Next-Generation Global Streaming Provider',
-  description: 'Learn about Televo IPTV mission: Delivering high-performance, buffer-free 4K television entertainment worldwide with 99.9% uptime and premier support.',
-  alternates: {
-    canonical: `${siteConfig.domain}/about`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/about'], path: '/about' });
 
 export default function AboutPage() {
   const breadcrumbs = [{ label: 'About', href: '/about' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: `${siteConfig.domain}/about`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/about', name: pageSeo['/about'].title, description: pageSeo['/about'].description, type: 'AboutPage' }), breadcrumbLd([{ name: 'About', path: '/about' }]))} />
 
       <PageHeader
         badge="Our Mission &amp; Streaming Standards"

@@ -5,86 +5,19 @@ import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { ArrowRight, Flame, Tv, Apple, Cpu, ShieldCheck } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
 import { pricingPlans } from '@/data/pricing';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Pricing & Plans — Premium 4K IPTV Subscriptions from $35.00',
-  description: 'Get high-speed 4K IPTV at unbeatable prices. Choose flexible 3, 6, or 12-month Televo IPTV plans with instant activation and 24/7 customer support.',
-  alternates: {
-    canonical: `${siteConfig.domain}/pricing`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/pricing'], path: '/pricing' });
 
 export default function PricingPage() {
   const breadcrumbs = [{ label: 'Pricing', href: '/pricing' }];
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Televo IPTV Premium IPTV Subscription',
-    description: 'High-speed buffer-free IPTV subscription with 4K streams, anti-freeze technology, and multi-device compatibility.',
-    image: [
-      `${siteConfig.domain}/images/hero-couple-couch.jpg`,
-      `${siteConfig.domain}/images/hero-tv-show.jpg`,
-      `${siteConfig.domain}/images/hero-sports.jpg`
-    ],
-    sku: 'TELEVO-IPTV-SUB',
-    mpn: 'TELEVO-SUB-4K',
-    brand: {
-      '@type': 'Brand',
-      name: siteConfig.name,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1240',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: Math.min(...pricingPlans.map((p) => p.price)).toFixed(2),
-      highPrice: Math.max(...pricingPlans.map((p) => p.price)).toFixed(2),
-      priceCurrency: 'USD',
-      offerCount: pricingPlans.length,
-      priceValidUntil: '2027-12-31',
-      offers: pricingPlans.map((p) => ({
-        '@type': 'Offer',
-        name: `${p.name} Plan`,
-        price: p.price.toFixed(2),
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        url: `${siteConfig.domain}/pricing`,
-      })),
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Pricing',
-        item: `${siteConfig.domain}/pricing`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={productSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/pricing', name: pageSeo['/pricing'].title, description: pageSeo['/pricing'].description }), breadcrumbLd([{ name: 'Pricing', path: '/pricing' }]), serviceLd())} />
 
       <PageHeader
         badge="Transparent Televo IPTV Pricing"

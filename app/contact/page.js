@@ -3,50 +3,18 @@ import ContactForm from '@/components/ContactForm';
 import CTASection from '@/components/CTASection';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Contact Televo IPTV — 24/7 Live WhatsApp Helpdesk & Support',
-  description: 'Contact Televo IPTV customer support directly via WhatsApp or email. Fast 24/7 technical setup help, account activation, and channel inquiries.',
-  alternates: {
-    canonical: `${siteConfig.domain}/contact`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/contact'], path: '/contact' });
 
 export default function ContactPage() {
   const breadcrumbs = [{ label: 'Contact', href: '/contact' }];
 
-  const contactPointSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    name: 'Contact Televo IPTV Support',
-    description: 'Get in touch with Televo IPTV customer care via WhatsApp or email for subscription help, player setup, and account questions.',
-    url: `${siteConfig.domain}/contact`,
-    mainEntity: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'Customer Support',
-        email: siteConfig.email,
-        availableLanguage: ['English', 'Spanish'],
-      },
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
-      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${siteConfig.domain}/contact` },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={contactPointSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/contact', name: pageSeo['/contact'].title, description: pageSeo['/contact'].description, type: 'ContactPage' }), breadcrumbLd([{ name: 'Contact', path: '/contact' }]))} />
 
       <PageHeader
         badge="24/7 Dedicated IPTV Helpdesk"

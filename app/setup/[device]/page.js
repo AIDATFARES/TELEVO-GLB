@@ -9,6 +9,9 @@ import {
 } from 'lucide-react';
 import { setupGuides } from '@/data/setupGuides';
 import { siteConfig } from '@/data/siteConfig';
+import { guideSeo } from '@/data/seo';
+import { buildMetadata } from '@/lib/seo';
+import { graph, webPageLd, breadcrumbLd, faqLd, plainText } from '@/lib/jsonld';
 
 export async function generateStaticParams() {
   return Object.keys(setupGuides).map((slug) => ({
@@ -19,23 +22,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { device } = await params;
   const guide = setupGuides[device];
-
-  if (!guide) {
-    return { title: 'Guide Not Found' };
-  }
-
-  return {
-    title: guide.metaTitle,
-    description: guide.metaDescription,
-    alternates: {
-      canonical: `${siteConfig.domain}/setup/${guide.slug}`,
-    },
-    openGraph: {
-      title: guide.metaTitle,
-      description: guide.metaDescription,
-      url: `${siteConfig.domain}/setup/${guide.slug}`,
-    },
-  };
+  if (!guide) return { title: { absolute: 'Televo IPTV | Setup Guide Not Found' }, robots: { index: false } };
+  const seo = guideSeo[device];
+  return buildMetadata({ ...seo, path: `/setup/${guide.slug}`, type: 'article' });
 }
 
 export default async function DeviceSetupPage({ params }) {
@@ -46,58 +35,39 @@ export default async function DeviceSetupPage({ params }) {
     notFound();
   }
 
+  const path = `/setup/${guide.slug}`;
   const breadcrumbs = [
     { label: 'Setup Guide', href: '/setup' },
     { label: guide.deviceName, href: `/setup/${guide.slug}` },
   ];
 
-  const howToSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: guide.title,
-    description: guide.metaDescription,
-    totalTime: `PT${guide.estimatedTime.replace(/[^0-9]/g, '') || '10'}M`,
-    supply: guide.prerequisites.map((p) => ({
-      '@type': 'HowToSupply',
-      name: p,
-    })),
-    step: guide.steps.map((s) => ({
-      '@type': 'HowToStep',
-      name: s.title,
-      text: s.description,
-      position: s.stepNumber,
-    })),
-  };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Setup Guide',
-        item: `${siteConfig.domain}/setup`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: guide.deviceName,
-        item: `${siteConfig.domain}/setup/${guide.slug}`,
-      },
-    ],
-  };
 
   return (
     <>
-      <JsonLd data={howToSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd
+        data={graph(
+          webPageLd({ path, name: guideSeo[device].title, description: guideSeo[device].description }),
+          breadcrumbLd([
+            { name: 'Setup Guides', path: '/setup' },
+            { name: guide.deviceName, path },
+          ]),
+          {
+            '@type': 'HowTo',
+            name: guide.title,
+            description: guideSeo[device].description,
+            totalTime: `PT${guide.estimatedTime.replace(/[^0-9]/g, '') || '10'}M`,
+            supply: guide.prerequisites.map((item) => ({ '@type': 'HowToSupply', name: plainText(item) })),
+            step: guide.steps.map((st, i) => ({
+              '@type': 'HowToStep',
+              position: i + 1,
+              name: plainText(st.title),
+              text: plainText(st.description),
+            })),
+          },
+          guide.faqs?.length ? faqLd(guide.faqs.map((f) => ({ question: f.q, answer: f.a }))) : null
+        )}
+      />
 
       <PageHeader
         badge={`${guide.deviceName} Installation Walkthrough`}
@@ -186,7 +156,7 @@ export default async function DeviceSetupPage({ params }) {
               <div className="space-y-4">
                 {guide.troubleshooting.map((t, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-brand-bg border border-white/5">
-                    <h4 className="text-sm font-bold text-amber-300 mb-1">{t.issue}</h4>
+                    <h3 className="text-sm font-bold text-amber-300 mb-1">{t.issue}</h3>
                     <p className="text-xs text-brand-text-secondary leading-relaxed">{t.solution}</p>
                   </div>
                 ))}

@@ -8,6 +8,8 @@ import { pricingPlans, pricingGuarantees, connectionOptions } from '@/data/prici
 import { siteConfig } from '@/data/siteConfig';
 
 export default function PricingSection({ hideHeader = false }) {
+  // Under a page hero (hideHeader) these cards are the first level below the H1.
+  const SubHeading = hideHeader ? 'h2' : 'h3';
   const [selectedConnections, setSelectedConnections] = useState(1);
 
   // Multiplier for connection options
@@ -102,9 +104,9 @@ export default function PricingSection({ hideHeader = false }) {
                 <div>
                   {/* Card Header (Duration Title & Monthly rate) */}
                   <div className="text-center pt-2 pb-4 border-b border-white/5 min-h-[70px] flex flex-col justify-center">
-                    <h3 className="text-lg 2xl:text-xl font-black font-heading text-white tracking-wide uppercase">
+                    <SubHeading className="text-lg 2xl:text-xl font-black font-heading text-white tracking-wide uppercase">
                       {plan.name}
-                    </h3>
+                    </SubHeading>
                     <div className="mt-1">
                       <span className="text-[11px] font-bold text-brand-primary bg-brand-primary/10 border border-brand-primary/20 px-2.5 py-0.5 rounded-full inline-block">
                         {plan.duration}
@@ -187,7 +189,7 @@ export default function PricingSection({ hideHeader = false }) {
                 <Check className="w-4 h-4 text-brand-primary" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white font-heading">{item.title}</h3>
+                <SubHeading className="text-sm font-bold text-white font-heading">{item.title}</SubHeading>
                 <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{item.description}</p>
               </div>
             </div>

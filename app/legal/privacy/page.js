@@ -2,15 +2,11 @@ import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { legalPolicies } from '@/data/legalContent';
-import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { legalSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: legalPolicies.privacy.metaTitle,
-  description: legalPolicies.privacy.metaDescription,
-  alternates: {
-    canonical: `${siteConfig.domain}/legal/privacy`,
-  },
-};
+export const metadata = buildMetadata({ ...legalSeo.privacy, path: '/legal/privacy' });
 
 function renderPolicyContent(text) {
   if (!text) return null;
@@ -50,18 +46,9 @@ export default function PrivacyPage() {
     { label: 'Privacy Policy', href: '/legal/privacy' },
   ];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
-      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${siteConfig.domain}/legal/privacy` },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/legal/privacy', name: legalSeo.privacy.title, description: legalSeo.privacy.description }), breadcrumbLd([{ name: 'Privacy Policy', path: '/legal/privacy' }]))} />
 
       <PageHeader
         badge="Legal &amp; Compliance"

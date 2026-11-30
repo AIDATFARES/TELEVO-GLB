@@ -6,54 +6,18 @@ import Link from 'next/link';
 import { MessageCircle, HelpCircle } from 'lucide-react';
 import { faqs } from '@/data/faq';
 import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV FAQ — Answers on Subscriptions, Setup & Streaming',
-  description: 'Got questions about Televo IPTV? Read quick answers regarding compatible players, internet speeds, 4K channels, instant activation, and payments.',
-  alternates: {
-    canonical: `${siteConfig.domain}/faq`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/faq'], path: '/faq' });
 
 export default function FAQPage() {
   const breadcrumbs = [{ label: 'FAQ', href: '/faq' }];
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
-      },
-    })),
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'FAQ',
-        item: `${siteConfig.domain}/faq`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={faqSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/faq', name: pageSeo['/faq'].title, description: pageSeo['/faq'].description }), breadcrumbLd([{ name: 'FAQ', path: '/faq' }]), faqLd(faqs))} />
 
       <PageHeader
         badge="Televo IPTV Knowledge Base"
@@ -72,9 +36,9 @@ export default function FAQPage() {
             <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold font-heading text-white mb-2">
+            <h2 className="text-lg font-bold font-heading text-white mb-2">
               Have a Question About Televo IPTV?
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-brand-text-secondary mb-5">
               Our customer care and technical <Link href="/support" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">support specialists</Link> are available 24/7 on WhatsApp to answer your questions and assist with immediate <Link href="/setup" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV setup</Link> or <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">subscription orders</Link>.
             </p>

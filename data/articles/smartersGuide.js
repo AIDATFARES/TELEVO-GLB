@@ -6,6 +6,7 @@ export const smartersGuideArticle = {
   excerpt: 'The definitive 2026 user manual for IPTV Smarters Pro and Smarters Player Lite. Step-by-step walkthroughs for Firestick, Android, iOS, Smart TVs, and Windows, featuring Xtream Codes API setup, 7-day EPG synchronization, multi-screen sports, and player optimization.',
   category: 'Apps & Players',
   date: '2026-03-05',
+  updated: '2026-11-30',
   readTime: '24 min read',
   author: 'Televo IPTV Streaming Team',
   keywords: [
@@ -168,7 +169,7 @@ IPTV Smarters Pro organizes content into three high-level entertainment cards, f
 │                                                                             │
 │   ┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐   │
 │   │       LIVE TV       │ │       MOVIES        │ │       SERIES        │   │
-│   │   [25,000+ Feeds]   │ │   [4K & FHD VOD]    │ │ [Complete Seasons]  │   │
+│   │   [50,000+ Feeds]   │ │   [4K & FHD VOD]    │ │ [Complete Seasons]  │   │
 │   └─────────────────────┘ └─────────────────────┘ └─────────────────────┘   │
 │                                                                             │
 │ [Install EPG]    [Multi-Screen]    [Catch-Up]    [Speed Test]    [Settings] │
@@ -199,7 +200,7 @@ The Electronic Program Guide (EPG) is the lifeblood of live television browsing.
 ### Step 1: Initial EPG Installation & Manual Refresh
 1. On the main dashboard, locate the button labeled **Install EPG** (or **EPG Management**).
 2. Click **Install EPG** to trigger the initial schedule ingestion.
-3. Smarters Pro will parse the incoming XMLTV guide data and map program titles across all 25,000+ channels. This process takes 30 to 60 seconds during the first run.
+3. Smarters Pro will parse the incoming XMLTV guide data and map program titles across all 50,000+ channels. This process takes 30 to 60 seconds during the first run.
 
 ### Step 2: Calibrating EPG Time Offset (Time Shift)
 Depending on your geographic location relative to the server time zone, program airtimes may appear shifted by an hour or two (for example, a 20:00 match displaying as 19:00).
@@ -452,6 +453,6 @@ Our technical support engineers are available 24/7. Connect directly via our [li
 
 IPTV Smarters Pro remains the universal standard for modern streaming for a reason: it combines cross-platform flexibility, family-friendly card navigation, robust electronic program guides, and multi-screen power into a single, cohesive software package.
 
-By pairing IPTV Smarters Pro with the high-speed, buffer-free infrastructure of [Televo IPTV](https://www.televoiptv.net), you unlock seamless access to over 25,000 live broadcast networks and 60,000+ 4K on-demand movies and television series. Configure your application today and experience television the way it was meant to be seen.
+By pairing IPTV Smarters Pro with the high-speed, buffer-free infrastructure of [Televo IPTV](https://www.televoiptv.net), you unlock seamless access to over 50,000 live broadcast networks and 200,000+ on-demand movies and television series. Configure your application today and experience television the way it was meant to be seen.
 `
 };

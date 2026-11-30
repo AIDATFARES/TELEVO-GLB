@@ -7,40 +7,18 @@ import {
   ArrowRight, PhoneCall, CheckCircle2 
 } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, serviceLd, faqLd, plainText } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Support Center — 24/7 Live Assistance & Troubleshooting',
-  description: 'Get immediate technical support for Televo IPTV. Live 24/7 assistance on WhatsApp for player setup, playlist URLs, and stream troubleshooting.',
-  alternates: {
-    canonical: `${siteConfig.domain}/support`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/support'], path: '/support' });
 
 export default function SupportPage() {
   const breadcrumbs = [{ label: 'Support', href: '/support' }];
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Support',
-        item: `${siteConfig.domain}/support`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/support', name: pageSeo['/support'].title, description: pageSeo['/support'].description }), breadcrumbLd([{ name: 'Support', path: '/support' }]))} />
 
       <PageHeader
         badge="24/7 Dedicated IPTV Helpdesk"
@@ -99,7 +77,7 @@ export default function SupportPage() {
                 Setup Guides Directory
               </h3>
               <p className="text-xs text-brand-text-secondary leading-relaxed mb-4">
-                Detailed tutorials for Amazon Firestick, Android TV, Apple TV, Smart TVs, and MAG boxes to configure your <Link href="/pricing" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">IPTV subscription</Link>.
+                Detailed tutorials for Amazon Firestick, Android TV, Apple TV, Smart TVs, and MAG boxes to configure your <span className="text-white underline decoration-brand-primary/40 underline-offset-2">IPTV subscription</span>.
               </p>
               <span className="text-xs font-bold text-brand-primary flex items-center gap-1">
                 <span>View Guides</span>
@@ -118,7 +96,7 @@ export default function SupportPage() {
                 Knowledge Base &amp; FAQ
               </h3>
               <p className="text-xs text-brand-text-secondary leading-relaxed mb-4">
-                Quick answers on playlist URLs, Xtream Codes API, player buffering, and renewal policies — explore our full <Link href="/faq" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">FAQ knowledge base</Link>.
+                Quick answers on playlist URLs, Xtream Codes API, player buffering, and renewal policies — explore our full <span className="text-white underline decoration-brand-primary/40 underline-offset-2">FAQ knowledge base</span>.
               </p>
               <span className="text-xs font-bold text-brand-primary flex items-center gap-1">
                 <span>Browse FAQ</span>
@@ -137,7 +115,7 @@ export default function SupportPage() {
                 Email Helpdesk
               </h3>
               <p className="text-xs text-brand-text-secondary leading-relaxed mb-4">
-                Prefer email correspondence? Submit your technical inquiry directly via our <Link href="/contact" className="text-white hover:text-brand-primary underline decoration-brand-primary/40 underline-offset-2 transition-colors">contact desk</Link> or email {siteConfig.email}.
+                Prefer email correspondence? Submit your technical inquiry directly via our <span className="text-white underline decoration-brand-primary/40 underline-offset-2">contact desk</span> or email {siteConfig.email}.
               </p>
               <span className="text-xs font-bold text-brand-primary flex items-center gap-1">
                 <span>Contact Desk</span>

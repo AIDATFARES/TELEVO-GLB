@@ -19,81 +19,14 @@ import {
 } from 'lucide-react';
 import { resellerCreditPackages, resellerFaq } from '@/data/pricing';
 import { siteConfig } from '@/data/siteConfig';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/data/seo';
+import { graph, webPageLd, breadcrumbLd, faqLd, resellerServiceLd } from '@/lib/jsonld';
 
-export const metadata = {
-  title: 'Televo IPTV Reseller Program — Start Your Profitable IPTV Business',
-  description: 'Launch your branded IPTV service with Televo IPTV. 120 to 600 credits from $399 with dedicated Xtream Codes panel, sub-reseller access, free trials, and 24/7 VIP support.',
-  keywords: [
-    'IPTV reseller',
-    'buy IPTV credits',
-    'IPTV reseller panel',
-    'start IPTV business',
-    'Xtream Codes reseller panel',
-    'cheap IPTV credits',
-    'Televo IPTV reseller program',
-    'IPTV sub-reseller'
-  ],
-  alternates: {
-    canonical: `${siteConfig.domain}/reseller`,
-  },
-};
+export const metadata = buildMetadata({ ...pageSeo['/reseller'], path: '/reseller' });
 
 export default function ResellerPage() {
-  const breadcrumbs = [
-    { label: 'Home', href: '/' },
-    { label: 'Reseller Program', href: '/reseller' },
-  ];
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Televo IPTV Reseller Panel & Credits',
-    description: 'High-margin IPTV reseller program with dedicated Xtream Codes panel, credits that never expire, and sub-reseller management.',
-    image: [
-      `${siteConfig.domain}/images/hero-tv-show.jpg`,
-      `${siteConfig.domain}/images/hero-sports.jpg`
-    ],
-    sku: 'TELEVO-RESELLER-PANEL',
-    mpn: 'TELEVO-CREDITS-PANEL',
-    brand: {
-      '@type': 'Brand',
-      name: siteConfig.name,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '380',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '399.00',
-      highPrice: '1999.00',
-      priceCurrency: 'USD',
-      offerCount: resellerCreditPackages.length,
-      priceValidUntil: '2027-12-31',
-      offers: resellerCreditPackages.map((p) => ({
-        '@type': 'Offer',
-        name: `${p.name} Reseller Panel`,
-        price: p.price.toFixed(2),
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        url: `${siteConfig.domain}/reseller`,
-      })),
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.domain },
-      { '@type': 'ListItem', position: 2, name: 'Reseller Program', item: `${siteConfig.domain}/reseller` },
-    ],
-  };
+  const breadcrumbs = [{ label: 'Reseller Program', href: '/reseller' }];
 
   const advantages = [
     {
@@ -154,8 +87,7 @@ export default function ResellerPage() {
 
   return (
     <>
-      <JsonLd data={productSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={graph(webPageLd({ path: '/reseller', name: pageSeo['/reseller'].title, description: pageSeo['/reseller'].description }), breadcrumbLd([{ name: 'Reseller Program', path: '/reseller' }]), resellerServiceLd(), faqLd(resellerFaq))} />
 
       <PageHeader
         badge="Official Reseller Program"

@@ -5,7 +5,9 @@ import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
 import { blogPosts } from '@/data/blogPosts';
-import { siteConfig } from '@/data/siteConfig';
+import { postSeo } from '@/data/seo';
+import { buildMetadata } from '@/lib/seo';
+import { graph, webPageLd, breadcrumbLd, articleLd } from '@/lib/jsonld';
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -16,42 +18,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    return { title: 'Televo IPTV — Article Not Found' };
-  }
-
-  return {
-    title: post.metaTitle || `Televo IPTV — ${post.title}`,
-    description: post.metaDescription || post.excerpt,
-    keywords: post.keywords,
-    alternates: {
-      canonical: `${siteConfig.domain}/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: post.metaTitle || `Televo IPTV — ${post.title}`,
-      description: post.metaDescription || post.excerpt,
-      type: 'article',
-      publishedTime: post.date,
-      authors: [post.author],
-      url: `${siteConfig.domain}/blog/${post.slug}`,
-      images: [
-        {
-          url: `${siteConfig.domain}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-          type: 'image/jpeg',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.metaDescription || post.excerpt,
-      images: [`${siteConfig.domain}/og-image.jpg`],
-    },
-  };
+  if (!post) return { title: { absolute: 'Televo IPTV | Article Not Found' }, robots: { index: false } };
+  return buildMetadata({
+    ...postSeo[slug],
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.date,
+    modifiedTime: post.updated || post.date,
+    imageAlt: post.title,
+  });
 }
 
 // Inline Markdown Parser Helper
@@ -127,6 +102,50 @@ function parseInlineMarkdown(text) {
   return parts;
 }
 
+// Article bodies sometimes put a heading, a paragraph and a list on consecutive lines
+// without a blank line between them. Split them into separate blocks so a heading
+// only ever holds its own line and lists/tables render as lists/tables.
+function lineType(line) {
+  if (/^#{2,4} /.test(line)) return 'heading';
+  if (/^[-*] /.test(line)) return 'ul';
+  if (/^\d+\.\s/.test(line)) return 'ol';
+  if (line.startsWith('|')) return 'table';
+  if (line.startsWith('>')) return 'quote';
+  if (/^---+$/.test(line)) return 'hr';
+  return 'text';
+}
+
+function normalizeMarkdown(content) {
+  const out = [];
+  let inFence = false;
+  let prevType = null;
+  for (const raw of content.replace(/\r\n/g, '\n').split('\n')) {
+    const line = raw.trimEnd();
+    if (line.trim().startsWith('```')) {
+      if (!inFence && prevType) out.push('');
+      out.push(line);
+      inFence = !inFence;
+      prevType = inFence ? 'code' : null;
+      if (!inFence) out.push('');
+      continue;
+    }
+    if (inFence) {
+      out.push(line);
+      continue;
+    }
+    if (!line.trim()) {
+      out.push('');
+      prevType = null;
+      continue;
+    }
+    const type = lineType(line.trim());
+    if (prevType && (type !== prevType || type === 'heading' || type === 'hr')) out.push('');
+    out.push(line.trim());
+    prevType = type;
+  }
+  return out.join('\n');
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
@@ -145,58 +164,20 @@ export default async function BlogPostPage({ params }) {
     .filter((p) => post.relatedSlugs?.includes(p.slug) || (p.slug !== post.slug && p.category === post.category))
     .slice(0, 2);
 
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.metaDescription || post.excerpt,
-    datePublished: post.date,
-    dateModified: post.date,
-    mainEntityOfPage: `${siteConfig.domain}/blog/${post.slug}`,
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-      url: siteConfig.domain,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.domain}/logo.svg`,
-      },
-    },
-  };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.domain,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Blog',
-        item: `${siteConfig.domain}/blog`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.title,
-        item: `${siteConfig.domain}/blog/${post.slug}`,
-      },
-    ],
-  };
 
   return (
     <>
-      <JsonLd data={articleSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd
+        data={graph(
+          webPageLd({ path: `/blog/${post.slug}`, name: postSeo[slug].title, description: postSeo[slug].description }),
+          breadcrumbLd([
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+          articleLd(post, postSeo[slug].description)
+        )}
+      />
 
       <PageHeader
         badge={post.category}
@@ -262,7 +243,7 @@ export default async function BlogPostPage({ params }) {
           {/* Article Body Content */}
           <div className="rounded-3xl bg-brand-bg-secondary p-6 sm:p-12 border border-white/10 shadow-xl max-w-none">
             <div className="text-sm sm:text-base text-brand-text-secondary leading-relaxed space-y-6">
-              {post.content.split('\n\n').map((paragraph, index) => {
+              {normalizeMarkdown(post.content).split(/\n{2,}/).map((paragraph, index) => {
                 const text = paragraph.trim();
                 if (!text) return null;
 
@@ -322,7 +303,7 @@ export default async function BlogPostPage({ params }) {
 
                 // Blockquote / Tip Callout
                 if (text.startsWith('> ')) {
-                  const quoteContent = text.replace(/^>\s*/, '');
+                  const quoteContent = text.split('\n').map((l) => l.replace(/^>\s?/, '')).join(' ');
                   return (
                     <div
                       key={index}
@@ -372,8 +353,8 @@ export default async function BlogPostPage({ params }) {
                 }
 
                 // Bullet List
-                if (text.startsWith('- ')) {
-                  const items = text.split('\n').filter((l) => l.trim().startsWith('- '));
+                if (/^[-*] /.test(text)) {
+                  const items = text.split('\n').filter((l) => /^[-*] /.test(l.trim()));
                   return (
                     <ul key={index} className="space-y-2.5 pl-5 list-disc marker:text-brand-primary my-4">
                       {items.map((item, i) => (
@@ -386,8 +367,8 @@ export default async function BlogPostPage({ params }) {
                 }
 
                 // Numbered List
-                if (text.match(/^[0-9]\./)) {
-                  const items = text.split('\n').filter((l) => l.trim().match(/^[0-9]\./));
+                if (/^\d+\.\s/.test(text)) {
+                  const items = text.split('\n').filter((l) => /^\d+\.\s/.test(l.trim()));
                   return (
                     <ol key={index} className="space-y-2.5 pl-5 list-decimal marker:text-brand-primary font-medium my-4">
                       {items.map((item, i) => (
